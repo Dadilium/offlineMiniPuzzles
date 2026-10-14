@@ -16,7 +16,8 @@
     "update:development": "eas update --branch development",
     "update:preview": "eas update --branch preview",
     "update:production": "eas update --branch production",
-    "sounds": "tsx tools/sound-synth/cli.ts"
+    "sounds": "tsx tools/sound-synth/cli.ts",
+    "wordlists": "tsx tools/wordlists/cli.ts"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.2",

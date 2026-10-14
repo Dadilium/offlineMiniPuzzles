@@ -1,6 +1,6 @@
 # Word Wheel (Wordscapes-style)
 
-**Status:** planned (2026-10-14), not started
+**Status:** step 1 (word lists) done 2026-10-15; generator next
 **Game id:** `word-wheel` (working name, avoids the "Wordscapes" trademark)
 
 ## The game
@@ -108,5 +108,21 @@ None needed. Gesture handler, Reanimated, SVG and haptics are already in the bin
 - Bonus words: +1 hint per 10 bonus words (needs a `hintWallet` grant).
 - Visuals: soft theme gradient, no photos.
 
+## Word lists as built (step 1)
+- `npm run wordlists -- fetch|build|stats|find <word>`. Output: `src/games/word-wheel/generation/wordbanks/{en,fr}.generated.ts` (packed, 215 KB / 351 KB).
+- **EN:**
+  - Grid words: SCOWL ≤20, plus SCOWL 35 words with ≥800 subtitle hits. ~9.5k words.
+  - Bonus words: SCOWL ≤70. ~36.5k words.
+- **FR:**
+  - Grid words: Grammalecte, frequency index ≥6 (≥7 for verb-only forms). ~8.1k words.
+  - Excluded from the grid: words with any slang, argot or pejorative meaning (`fam`/`arg`/`péj`), and entries that are archaic, regional, neologisms, clipped forms or locution fragments.
+  - Bonus words: all of Grammalecte except symbols, acronyms and prefixes/suffixes. ~56.9k words.
+- **Shipped licenses:** SCOWL (MIT-like) and Grammalecte (MPL 2.0). Both need credit in Settings, which is a TODO. The subtitle counts (CC BY-SA) and LDNOOBW are used only as filters and are not shipped.
+- **Blocking:**
+  - Hard (never accepted): LDNOOBW, plus `tools/wordlists/blocklists/<lang>.txt`.
+  - `~word` = soft (bonus only, never in the grid).
+  - In French, blocking a lemma also blocks all its conjugations.
+- **Checks:** `wordbanks.check.ts` (shipped data) and `tools/wordlists/__scripts__/pipeline.check.ts` (fixtures).
+
 ## Open questions
-1. `valid` dictionary size: the default is to cap it at 3-7 letters (the wheel max). That's ~40-60k words/lang, ~250-400 KB raw, ~100 KB over OTA once compressed.
+None.
