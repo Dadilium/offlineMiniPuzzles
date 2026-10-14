@@ -12,7 +12,6 @@ export type GameId =
   | 'block-fill'
   | 'cross-sums'
   | 'color-sort'
-  | 'tents-and-trees'
   | 'shikaku'
   | 'find-words'
   | 'arrows'

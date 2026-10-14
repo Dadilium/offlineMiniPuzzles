@@ -71,7 +71,7 @@ interface Props {
   difficulty?: DifficultySelectorProps;
   /** Today's Daily Puzzle card, shown above the difficulty picker (see `useDailyHub`). */
   daily?: DailyHubCardProps;
-  /** Extra content rendered directly above the Play button, e.g. Relay's __DEV__-only tools. */
+  /** Extra content rendered directly above the Play button, e.g. Color Sort's extra controls. */
   aboveActions?: React.ReactNode;
 }
 

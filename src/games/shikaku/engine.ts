@@ -102,8 +102,8 @@ export function computeConflicts(level: ShikakuLevel, placed: ShikakuPlayerState
 /**
  * Every clue placed, zero conflicts, and a full re-derivation of the owner
  * grid confirms every cell is covered -- not just `sum(area) === rows*cols`,
- * which could hide a hole-and-double-count pair (defensive, mirrors
- * Tents & Trees' full-matching re-check rather than trusting a running tally).
+ * which could hide a hole-and-double-count pair (defensive: a full re-check
+ * rather than trusting a running tally).
  */
 export function computeWin(level: ShikakuLevel, placed: ShikakuPlayerState): boolean {
   if (placed.length !== level.clues.length) return false;

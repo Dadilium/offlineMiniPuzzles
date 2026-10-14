@@ -26,7 +26,7 @@ export function createLevelForIndex(
 }
 
 /**
- * Same as `createLevelForIndex`, but never fails. Like Tents & Trees' robust
+ * Same as `createLevelForIndex`, but never fails. Like every other game's robust
  * wrapper, this deliberately does NOT end in one universal easy board --
  * silently downgrading a hard-tier player's board would violate CLAUDE.md's
  * "never fall back to a lesser solution" rule. Instead: relax only the

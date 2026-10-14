@@ -22,7 +22,9 @@ check(!isBackupKey('@signal-arcade/ads/interstitial-owed'), 'ad pacing stays on 
 check(!isBackupKey('@signal-arcade/review/v1'), 'rating-ask history stays on device');
 check(!isBackupKey('@signal-arcade/reminders/v1'), 'reminder opt-in stays on device');
 check(!isBackupKey('posthog.distinctId'), 'third-party keys are never backed up');
-check(isProgressKey('@signal-arcade/tents-and-trees/progress/v3'), 'progress key pattern');
+check(isProgressKey('@signal-arcade/shikaku/progress/v2'), 'progress key pattern');
+check(!isBackupKey('@signal-arcade/tents-and-trees/progress/v3'), 'retired games are never backed up');
+check(!isBackupKey('@signal-arcade/relay/progress/v1'), 'retired games are never restored');
 check(isDailyBoardKey('@signal-arcade/kings/daily/v1'), 'daily board key pattern');
 check(!isDailyBoardKey('@signal-arcade/daily/results/v1'), 'daily results is not a board key');
 

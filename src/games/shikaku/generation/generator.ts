@@ -204,7 +204,7 @@ export function subdivide(
  * clue of value 6 might factor as 2x3 in more than one position once other
  * clues are laid out around it). This uniqueness check is load-bearing, per
  * CLAUDE.md's "never fall back to a lesser [ambiguous] solution" -- matches
- * the Tents & Trees/Cross Sums precedent, in contrast to Block Fill's
+ * the Cross Sums precedent, in contrast to Block Fill's
  * generator, whose mechanic never needed a uniqueness guarantee in the first
  * place. Same pure, seeded rejection-sampling shape as those generators:
  * keep drawing fresh random boards from the same `rng` stream until one

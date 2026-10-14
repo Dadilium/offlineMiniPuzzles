@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Dimensions, StyleSheet, Text, View } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
-import Animated, { runOnJS, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
+import Animated, { FadeOut, runOnJS, useAnimatedStyle, useSharedValue, withDelay, withSequence, withSpring, withTiming } from 'react-native-reanimated';
 import { fonts } from '../../../theme/tokens';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { createThemedStyles } from '../../../theme/createThemedStyles';
@@ -23,10 +23,13 @@ function cellSizeFor(rows: number, cols: number): number {
   return Math.max(MIN_CELL, Math.min(MAX_CELL, widthBudget, heightBudget));
 }
 
-/** Diagonal-wave win celebration stagger -- same shape as Tents & Trees' grid. How long each bounce takes to settle is derived from the animation's own completion callback (see `onCelebrationSettled` below), not a guessed duration. */
+/** Diagonal-wave win celebration stagger. How long each bounce takes to settle is derived from the animation's own completion callback (see `onCelebrationSettled` below), not a guessed duration. */
 const WAVE_STAGGER_MS = 45;
 
 const GRID_LINE_WIDTH = 1;
+
+/** Fade-out when a placed rect is tapped away (or otherwise unmounted). */
+const REMOVE_FADE_MS = 160;
 
 /** Offsets of the interior grid lines (between cells) along one axis -- pure so it can be reused or tested. */
 function interiorLineOffsets(count: number, size: number): number[] {
@@ -56,7 +59,7 @@ interface PlacedRectViewProps {
   onCelebrationSettled?: () => void;
 }
 
-/** One committed rectangle. Pop-in on first mount (a fresh mount = "first appearance of a rect for this clueIndex", since a deleted rect really unmounts), rising-edge shake on conflict, diagonal-wave bounce on win -- same animation shapes as Tents & Trees' TentCell. */
+/** One committed rectangle. Pop-in on first mount (a fresh mount = "first appearance of a rect for this clueIndex", since a deleted rect really unmounts), rising-edge shake on conflict, diagonal-wave bounce on win. */
 function PlacedRectView({ rect, size, hasConflict, hinted, celebrateDelay, isLastToCelebrate, onCelebrationSettled }: PlacedRectViewProps) {
   const { colors } = useTheme();
   const styles = useStyles();
@@ -116,6 +119,7 @@ function PlacedRectView({ rect, size, hasConflict, hinted, celebrateDelay, isLas
   return (
     <Animated.View
       pointerEvents="none"
+      exiting={FadeOut.duration(REMOVE_FADE_MS)}
       style={[
         styles.placedRect,
         {
@@ -273,19 +277,22 @@ export default function ShikakuGrid({
       }
       setPreview(next);
     })
-    .onEnd((e, success) => {
+    // `onFinalize`, not `onEnd`: a Pan only calls `onEnd` once it has gone
+    // ACTIVE, and a stationary tap (finger never moves) never activates it --
+    // so tap-to-remove has to live here, where every touch sequence lands.
+    .onFinalize((e, success) => {
       const anchor = anchorCell.value;
       anchorCell.value = null;
       if (!anchor) return;
-      if (!success) {
-        clearPreview();
-        return;
-      }
 
       const moved = Math.abs(e.translationX) > tapThresholdFor(size) || Math.abs(e.translationY) > tapThresholdFor(size);
       if (!moved) {
         clearPreview();
         runOnJS(onTapCell)(anchor.r, anchor.c);
+        return;
+      }
+      if (!success) {
+        clearPreview();
         return;
       }
 

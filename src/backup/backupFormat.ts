@@ -5,6 +5,8 @@
  * `__scripts__/backup.check.ts`.
  */
 
+import { isRetiredGameKey } from '../state/retiredGames';
+
 export const BACKUP_FORMAT = 'puzzle-den-backup';
 export const BACKUP_VERSION = 1;
 
@@ -35,7 +37,9 @@ export interface BackupSummary {
 }
 
 export function isBackupKey(key: string): boolean {
-  return key.startsWith(APP_KEY_PREFIX) && !DEVICE_LOCAL_PREFIXES.some((prefix) => key.startsWith(prefix));
+  // Retired games' leftovers never travel -- restoring an older backup must
+  // not bring them back.
+  return key.startsWith(APP_KEY_PREFIX) && !DEVICE_LOCAL_PREFIXES.some((prefix) => key.startsWith(prefix)) && !isRetiredGameKey(key);
 }
 
 export function buildBackup(storage: ReadonlyArray<readonly [string, string | null]>, appVersion: string, now: Date): BackupFile {

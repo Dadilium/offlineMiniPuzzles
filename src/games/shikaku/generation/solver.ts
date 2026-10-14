@@ -65,7 +65,7 @@ function candidatesForClue(clue: Clue, rows: number, cols: number, prefix: numbe
  * precomputed list) that cover that exact cell and don't overlap what's
  * already painted -- pinning the search to always extend the covered region
  * from a fixed frontier, same per-item precomputed-candidate-list +
- * immediate-prune shape as Cross Sums/Tents & Trees' solvers. Stops at `cap`
+ * immediate-prune shape as Cross Sums' solver. Stops at `cap`
  * solutions found; used at generation time with `cap=2` purely to confirm
  * uniqueness (a second solution found means "reject", not "here it is").
  */

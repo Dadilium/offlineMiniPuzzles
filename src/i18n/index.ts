@@ -16,8 +16,6 @@ import blockFillEn from '../games/block-fill/locales/en.json';
 import blockFillFr from '../games/block-fill/locales/fr.json';
 import crossSumsEn from '../games/cross-sums/locales/en.json';
 import crossSumsFr from '../games/cross-sums/locales/fr.json';
-import tentsAndTreesEn from '../games/tents-and-trees/locales/en.json';
-import tentsAndTreesFr from '../games/tents-and-trees/locales/fr.json';
 import shikakuEn from '../games/shikaku/locales/en.json';
 import shikakuFr from '../games/shikaku/locales/fr.json';
 import findWordsEn from '../games/find-words/locales/en.json';
@@ -46,7 +44,6 @@ export const resources = {
     'matching-numbers': matchingNumbersEn,
     'block-fill': blockFillEn,
     'cross-sums': crossSumsEn,
-    'tents-and-trees': tentsAndTreesEn,
     shikaku: shikakuEn,
     'find-words': findWordsEn,
     arrows: arrowsEn,
@@ -60,7 +57,6 @@ export const resources = {
     'matching-numbers': matchingNumbersFr,
     'block-fill': blockFillFr,
     'cross-sums': crossSumsFr,
-    'tents-and-trees': tentsAndTreesFr,
     shikaku: shikakuFr,
     'find-words': findWordsFr,
     arrows: arrowsFr,

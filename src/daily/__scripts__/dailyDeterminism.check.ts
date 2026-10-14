@@ -25,7 +25,6 @@ import * as findWords from '../../games/find-words/generation';
 import * as kings from '../../games/kings/generation';
 import * as matchingNumbers from '../../games/matching-numbers/generation';
 import * as shikaku from '../../games/shikaku/generation';
-import * as tentsAndTrees from '../../games/tents-and-trees/generation';
 
 interface DailyGame {
   id: string;
@@ -75,11 +74,6 @@ const GAMES: DailyGame[] = [
     id: 'matching-numbers',
     build: dailyFromRobust((idx, r, recent) => matchingNumbers.createLevelForIndexRobust(idx, r as matchingNumbers.SkillRating, recent)),
     fingerprint: (l) => matchingNumbers.fingerprintGrid(l.grid),
-  },
-  {
-    id: 'tents-and-trees',
-    build: dailyFromRobust((idx, r, recent) => tentsAndTrees.createLevelForIndexRobust(idx, r as tentsAndTrees.SkillRating, recent)),
-    fingerprint: (l) => tentsAndTrees.fingerprintTentsAndTrees(l.trees, l.rowTargets, l.colTargets),
   },
 ];
 

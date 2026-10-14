@@ -4,8 +4,7 @@ import type { Clue } from '../types';
  * Cheap shape signature for a board: dimensions + a rolling hash of the clue
  * list + the full sorted clue list. Clues are sorted by (r, c) first --
  * clue order out of the generator is a recursion artifact of guillotine
- * subdivision, not intrinsic to the board (unlike, say, Tents & Trees' order-
- * free position booleans), so two runs that produce the same board via
+ * subdivision, not intrinsic to the board, so two runs that produce the same board via
  * different recursion paths must still fingerprint identically. Not a
  * canonical form -- just good enough to keep a rolling recent-levels history
  * from serving the same-looking board twice in a row.

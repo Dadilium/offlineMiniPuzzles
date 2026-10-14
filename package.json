@@ -11,7 +11,6 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "typecheck:tools": "tsc --noEmit -p tools/tsconfig.json",
-    "levels": "tsx tools/level-creator/cli.ts",
     "i18n:check": "tsx tools/i18n-check/cli.ts",
     "update:development": "eas update --branch development",
     "update:preview": "eas update --branch preview",

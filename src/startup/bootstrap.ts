@@ -1,4 +1,5 @@
 import { initAds } from '../config/ads';
+import { purgeRetiredGameData } from './purgeRetiredGameData';
 import { delay } from '../utils/timing';
 
 const MIN_SPLASH_MS = 2000;
@@ -20,5 +21,6 @@ const MIN_SPLASH_MS = 2000;
  */
 export function runStartupTasks(onError: (error: unknown) => void): Promise<void> {
   initAds().catch(onError);
+  purgeRetiredGameData().catch(onError);
   return delay(MIN_SPLASH_MS);
 }

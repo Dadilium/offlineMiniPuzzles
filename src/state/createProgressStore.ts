@@ -39,8 +39,8 @@ export interface ProgressState<TLevel, TCustom> {
 
 export interface ProgressStoreConfig<TLevel, TCustom> {
   /** Bump the version suffix (e.g. `/v1` -> `/v2`) whenever `custom`'s shape
-   * changes, matching this codebase's existing convention (see Cross Sums /
-   * Tents & Trees) -- old, now-unreadable entries just get a clean slate
+   * changes, matching this codebase's existing convention (see Cross Sums)
+   * -- old, now-unreadable entries just get a clean slate
    * rather than needing a migration. */
   storageKey: string;
   initialSkillRating: number;

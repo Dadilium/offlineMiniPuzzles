@@ -1,8 +1,8 @@
 /**
  * Player-facing difficulty tiers layered on top of each game's adaptive
  * 0-100 `skillRating`. Cutoffs match the bands the generators already split
- * on (`tierKeyFor` in Color Sort / Find Words / Shikaku / Tents & Trees,
- * Cross Sums' `SIZE_TIERS`), so a tier always maps onto a coherent set of
+ * on (`tierKeyFor` in Color Sort / Find Words / Shikaku, Cross Sums'
+ * `SIZE_TIERS`), so a tier always maps onto a coherent set of
  * generation params. Everything here is pure.
  */
 export type DifficultyTier = 'easy' | 'medium' | 'hard' | 'expert' | 'infernal';
