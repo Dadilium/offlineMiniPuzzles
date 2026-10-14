@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { View } from 'react-native';
 import Animated, {
   Easing,
@@ -14,6 +14,7 @@ import { createThemedStyles } from '../../../theme/createThemedStyles';
 import { useTheme } from '../../../theme/ThemeProvider';
 import { fonts } from '../../../theme/tokens';
 import type { PillFeedbackKind } from '../feedback';
+import type { Rect } from '../flight';
 
 export type { PillFeedbackKind } from '../feedback';
 
@@ -21,6 +22,12 @@ export interface PillFeedback {
   kind: PillFeedbackKind;
   /** Bumped per submission, so the same kind twice in a row still replays. */
   id: number;
+}
+
+export interface WordPillHandle {
+  /** Window rects of the shown letters, in order -- where a found word's
+   * letters take off from. Null when nothing is shown. */
+  measureLetters: () => Promise<Rect[] | null>;
 }
 
 interface Props {
@@ -37,8 +44,8 @@ const FADE_MS = 180;
 /**
  * The word being built above the wheel. Grows letter by letter during a
  * drag, then shows the result of the release:
- * - target: a quick pop (the letters' flight into the grid lives in the
- *   grid component, which needs their measured positions)
+ * - target: vanishes at once -- copies of its letters fly into the grid
+ *   (LetterFlight), measured from here via `measureLetters`
  * - bonus: floats up and shrinks away, gold
  * - already found: a double pulse
  * - invalid: a shake, red
@@ -46,7 +53,7 @@ const FADE_MS = 180;
  * Every release must send one of these, or the pill stays up.
  * A new drag starting mid-feedback cuts the feedback short and takes over.
  */
-export default function WordPill({ word, feedback, accent, height = 48 }: Props) {
+const WordPill = forwardRef<WordPillHandle, Props>(function WordPill({ word, feedback, accent, height = 48 }, ref) {
   const styles = useStyles();
   const { colors } = useTheme();
   const [shown, setShown] = useState('');
@@ -59,6 +66,22 @@ export default function WordPill({ word, feedback, accent, height = 48 }: Props)
   // Each drag/feedback bumps this; a fade that finishes after a newer drag
   // started must not hide the newer word.
   const generation = useRef(0);
+  const letterRefs = useRef<Array<View | null>>([]);
+
+  useImperativeHandle(ref, () => ({
+    measureLetters: async () => {
+      const nodes = letterRefs.current.slice(0, shown.length);
+      if (shown === '' || nodes.some((node) => !node)) return null;
+      return Promise.all(
+        nodes.map(
+          (node) =>
+            new Promise<Rect>((resolve) =>
+              (node as View).measureInWindow((x, y, width, height) => resolve({ x, y, width, height }))
+            )
+        )
+      );
+    },
+  }));
 
   useEffect(() => {
     if (word === '') return;
@@ -89,8 +112,8 @@ export default function WordPill({ word, feedback, accent, height = 48 }: Props)
 
     switch (feedback.kind) {
       case 'target':
-        scale.value = withSequence(withSpring(1.12, { damping: 10, stiffness: 420 }), withSpring(1));
-        opacity.value = fadeOut(260);
+        // The flying copies take over from here; fading would show doubles.
+        opacity.value = withTiming(0, { duration: 40 }, done);
         break;
       case 'bonus':
         shiftY.value = withTiming(-34, { duration: 420, easing: Easing.in(Easing.cubic) });
@@ -143,15 +166,24 @@ export default function WordPill({ word, feedback, accent, height = 48 }: Props)
           accessibilityLabel={shown}
         >
           {[...shown].map((letter, i) => (
-            <Animated.Text key={i} allowFontScaling={false} style={[styles.letter, { fontSize: height * 0.52 }]}>
-              {letter}
-            </Animated.Text>
+            <View
+              key={i}
+              ref={(node) => {
+                letterRefs.current[i] = node;
+              }}
+            >
+              <Animated.Text allowFontScaling={false} style={[styles.letter, { fontSize: height * 0.52 }]}>
+                {letter}
+              </Animated.Text>
+            </View>
           ))}
         </Animated.View>
       )}
     </View>
   );
-}
+});
+
+export default WordPill;
 
 const useStyles = createThemedStyles(() => ({
   slot: {

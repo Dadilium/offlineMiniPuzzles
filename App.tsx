@@ -28,6 +28,7 @@ import { posthog } from './src/config/posthog';
 import { runStartupTasks } from './src/startup/bootstrap';
 import { checkForUpdates } from './src/startup/updates';
 import { getVersionLabel } from './src/startup/version';
+import { startMemoryTelemetry } from './src/startup/memoryTelemetry';
 import ErrorBoundary from './src/components/ErrorBoundary';
 import type { RootStackParamList } from './src/navigation/types';
 
@@ -58,6 +59,7 @@ Sentry.init({
 
 const versionLabel = getVersionLabel();
 Sentry.setTag('app_build', versionLabel);
+startMemoryTelemetry();
 posthog?.register({ app_build: versionLabel });
 
 export default Sentry.wrap(function App() {

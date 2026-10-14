@@ -1,6 +1,6 @@
 # Word Wheel (Wordscapes-style)
 
-**Status:** steps 1-4 done (word lists, generator, engine, LetterWheel + WordPill); grid + fly-in next. Not yet on device.
+**Status:** steps 1-5 done 2026-10-15 (word lists, generator, engine, wheel + pill, grid + fly-in). Screens/wiring (step 6) next. Not yet on device.
 **Game id:** `word-wheel` (working name, avoids the "Wordscapes" trademark)
 
 ## The game
@@ -32,9 +32,11 @@
 | Tier | Wheel letters | Grid words | Min word len | Max grid (rows x cols) |
 |---|---|---|---|---|
 | Easy | 4-5 | 3-5 | 3 | 7x7 |
-| Medium | 5-6 | 5-7 | 3 | 9x8 |
-| Hard | 6-7 | 7-10 | 3 | 10x9 |
-| Expert | 7 | 9-12 | 4 | 11x10 |
+| Medium | 5-6 | 5-7 | 3 | 8x9 |
+| Hard | 6-7 | 7-10 | 3 | 9x10 |
+| Expert | 7 | 9-12 | 4 | 10x11 |
+
+Grids are wider than tall because the space above the wheel is landscape-shaped on every phone. Changed in step 5; the sweep still shows 0 failures.
 
 Each range goes from its low end at the bottom of the tier's rating band to its high end at the top (`difficulty.ts`).
 
@@ -102,6 +104,27 @@ Each range goes from its low end at the bottom of the tier's rating band to its 
   - A new level replays a scale-in entrance.
 - **`WordPill`:** grows as the word is built, then plays the result: pop (target), float up in gold (bonus), double pulse (already found), shake in red (invalid), or a plain fade (`dismiss`, for under 3 letters).
 - **`feedback.ts`:** `pillFeedbackKind(outcome)` maps an engine outcome to a pill reaction. It's checked in `engine.check.ts`.
+
+**As built (step 5):**
+- **`gridModel.ts` (pure):**
+  - Cell size: fits the box, capped at 52pt.
+  - Each cell's status: hidden / revealed / found, with shared crossings counted once.
+  - Tile rects, the win wave, and `wheelDiameterFor` (2/3 of the width, ≤38% of the height, 200–300pt).
+  - `landingDelays`: the typed word's cells fill as their letters land, and an already-filled crossing gets a bump. Words completed as a side effect fill once the typed word has landed.
+- **`flight.ts` (pure):** the single timing source for the flight overlay and the grid (420ms flight, 65ms stagger), plus the arc pose.
+- **`CrosswordGrid`:**
+  - Mount it with a per-level `key` so each level gets its entrance: cells pop in along the diagonal.
+  - Cells pop when filled or revealed. An already-found word pulses, and the win wave reports when it's done.
+  - `measureSlot` returns the cells' window rects.
+- **`LetterFlight`:**
+  - A screen-level overlay that ignores touches. Letters arc from the pill to their cells, scaling to cell size.
+  - It converts window rects into its own coordinates on every launch.
+- **`WordPill`:** `measureLetters()`. On a target it hides immediately, so the flying copies take over without showing doubles.
+- **`WordWheelBoard`:**
+  - Lays out the grid, pill, and wheel row, with corner slots for the actions.
+  - It owns the submit choreography. Submissions are queued, so a second word classifies against the first word's result.
+  - Sounds and haptics per outcome: target = `match` + medium haptic, bonus = `place` + light, invalid = `error` + error haptic, already = warning haptic.
+- **Checks:** `__scripts__/gridModel.check.ts`.
 
 ## Wiring (same as every game)
 - `index.tsx`, `CardArt`, `navigation.ts`, Hub/LevelList/Game/Tutorial screens, `locales/en.json` + `fr.json`, `supportsDaily`, `isNew`, plus the registry entry.

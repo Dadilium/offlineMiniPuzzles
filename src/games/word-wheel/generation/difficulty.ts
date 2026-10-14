@@ -38,7 +38,9 @@ export interface GenerationParams {
   wordCount: number;
   /** Shortest grid word. Dropping 3-letter words removes the easy finds. */
   minWordLength: number;
-  /** Grid bounds -- what still fits a portrait phone at a readable cell size. */
+  /** Grid bounds -- what still fits a portrait phone at a readable cell size.
+   * Wider than tall: the space left above the wheel is landscape-shaped on
+   * every phone (e.g. ~343x250pt on an iPhone SE). */
   maxRows: number;
   maxCols: number;
 }
@@ -59,9 +61,9 @@ interface TierSpec {
  */
 const TIER_SPECS: Readonly<Record<Exclude<DifficultyTier, 'infernal'>, TierSpec>> = {
   easy: { rootLength: [4, 5], wordCount: [3, 5], minWordLength: 3, maxRows: 7, maxCols: 7 },
-  medium: { rootLength: [5, 6], wordCount: [5, 7], minWordLength: 3, maxRows: 9, maxCols: 8 },
-  hard: { rootLength: [6, 7], wordCount: [7, 10], minWordLength: 3, maxRows: 10, maxCols: 9 },
-  expert: { rootLength: [7, 7], wordCount: [9, 12], minWordLength: 4, maxRows: 11, maxCols: 10 },
+  medium: { rootLength: [5, 6], wordCount: [5, 7], minWordLength: 3, maxRows: 8, maxCols: 9 },
+  hard: { rootLength: [6, 7], wordCount: [7, 10], minWordLength: 3, maxRows: 9, maxCols: 10 },
+  expert: { rootLength: [7, 7], wordCount: [9, 12], minWordLength: 4, maxRows: 10, maxCols: 11 },
 };
 
 /** Word Wheel offers the 4 standard tiers; a rating past 100 can't happen

@@ -12,9 +12,10 @@
     "typecheck": "tsc --noEmit",
     "typecheck:tools": "tsc --noEmit -p tools/tsconfig.json",
     "i18n:check": "tsx tools/i18n-check/cli.ts",
-    "update:development": "eas update --branch development",
-    "update:preview": "eas update --branch preview",
-    "update:production": "eas update --branch production",
+    "update:development": "eas update --branch development && npm run sourcemaps:upload",
+    "update:preview": "eas update --branch preview && npm run sourcemaps:upload",
+    "update:production": "eas update --branch production && npm run sourcemaps:upload",
+    "sourcemaps:upload": "sentry-expo-upload-sourcemaps dist",
     "sounds": "tsx tools/sound-synth/cli.ts",
     "wordlists": "tsx tools/wordlists/cli.ts"
   },
