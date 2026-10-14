@@ -1,6 +1,6 @@
 # Word Wheel (Wordscapes-style)
 
-**Status:** steps 1-2 (word lists, generator) done 2026-10-15; engine next
+**Status:** steps 1-3 (word lists, generator, engine) done 2026-10-15; LetterWheel next
 **Game id:** `word-wheel` (working name, avoids the "Wordscapes" trademark)
 
 ## The game
@@ -55,6 +55,15 @@ Each range goes from its low end at the bottom of the tier's rating band to its 
 - `shuffleWheel(order, rng)` always returns a different order.
 - `isLevelComplete`
 - Player state: `foundTargets`, `foundBonus`, `revealedCells`, `wheelOrder`, persisted through `createProgressStore`.
+
+**As built (step 3):**
+- `submitWord` takes the accepted-word set as a parameter (`wordBankFor(level.language).valid`), so it stays pure.
+- Outcomes: `target`, `bonus`, `already-found`, `already-bonus`, `invalid`, `too-short` (<3 letters, ignored quietly).
+- `revealHint` reveals the first hidden letter of a random unfound word.
+- A word whose cells all become visible counts as found. This applies to hints and to a word found next to cells that were already revealed.
+- Bonus → hint: `hintsEarnedForBonus(before, after)` and `bonusProgress(lifetime)`, every 10 words.
+- `sanitizePlayerState(raw, level)` repairs persisted state and is used by the progress store.
+- Checks: `__scripts__/engine.check.ts` covers fixtures plus 320 generated levels solved end to end.
 
 ## UI (`components/`)
 - **LetterWheel**
