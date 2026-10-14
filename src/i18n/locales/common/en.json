@@ -87,6 +87,12 @@
     "backToHub": "Back to hub",
     "backToLibrary": "Back to library"
   },
+  "resetConfirm": {
+    "title": "Restart this level?",
+    "message": "Your current progress on this board will be lost.",
+    "confirmAction": "Restart",
+    "cancelAction": "Keep playing"
+  },
   "tutorial": {
     "skip": "SKIP",
     "back": "Back",

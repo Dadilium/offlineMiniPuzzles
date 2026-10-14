@@ -3,6 +3,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useR
 import { useInterstitialAd } from 'react-native-google-mobile-ads';
 import { posthog } from '../config/posthog';
 import { useLatestRef } from '../utils/useLatestRef';
+import { useHoldSoundsWhile } from '../sound/useHoldSoundsWhile';
 import { adUnitIds, initAds } from '../config/ads';
 import {
   DEFAULT_INTERSTITIAL_STATE,
@@ -68,7 +69,8 @@ const InterstitialContext = createContext<InterstitialContextValue | null>(null)
  * after every close.
  */
 export function InterstitialProvider({ children }: { children: React.ReactNode }) {
-  const { isLoaded, isClosed, error, load, show } = useInterstitialAd(adUnitIds.interstitial);
+  const { isLoaded, isOpened, isClosed, error, load, show } = useInterstitialAd(adUnitIds.interstitial);
+  useHoldSoundsWhile(isOpened && !isClosed);
   // Read through a ref so `presentOwed` keeps a stable identity -- callers
   // run it from a per-level effect, and a changing identity would re-run
   // that effect mid-level and could pop an ad during play.
@@ -99,6 +101,9 @@ export function InterstitialProvider({ children }: { children: React.ReactNode }
     presentingRef.current = null;
     adRef.current.load();
     if (!watched) return;
+    // Paired with `ad_interstitial_shown`: a shown count well above the
+    // closed count means ads are getting stuck on screen again.
+    posthog?.capture('ad_interstitial_closed', watched.context);
     enqueue(async () => {
       await Promise.all(watched.storageKeys.map((key) => writeState(key, SETTLED_INTERSTITIAL_STATE)));
       const remaining = withoutWatched(await readJson<OwedInterstitial>(OWED_KEY), watched);

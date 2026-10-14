@@ -17,6 +17,8 @@ try {
 type Player = import('expo-audio').AudioPlayer;
 
 let enabled = false;
+/** Number of full-screen ads currently on screen -- sounds stay silent while > 0. */
+let adHolds = 0;
 let players: Partial<Record<SoundId, Player[]>> = {};
 const voiceStates: Partial<Record<SoundId, VoiceState>> = {};
 let initPromise: Promise<void> | null = null;
@@ -43,8 +45,17 @@ function init(): Promise<void> {
         allowsRecording: false,
       });
       const audio = Audio;
+      // `keepAudioSessionActive`: by default each player deactivates the
+      // app-wide AVAudioSession ~100ms after it finishes. Full-screen video
+      // ads play through that same session, so a sound ending as an ad
+      // starts would cut the session out from under the ad's video -- it
+      // stalls, and its close button never becomes usable. The session is
+      // `.ambient`, so leaving it active never interrupts other apps' audio.
       players = Object.fromEntries(
-        SOUND_IDS.map((id) => [id, Array.from({ length: SOUNDS[id].voices }, () => audio.createAudioPlayer(SOUNDS[id].source))])
+        SOUND_IDS.map((id) => [
+          id,
+          Array.from({ length: SOUNDS[id].voices }, () => audio.createAudioPlayer(SOUNDS[id].source, { keepAudioSessionActive: true })),
+        ])
       );
     } catch {
       players = {};
@@ -59,9 +70,24 @@ export function setSoundsEnabled(value: boolean): void {
   if (value) void init();
 }
 
+/**
+ * Silences every effect while a full-screen ad is up, so nothing touches the
+ * audio session the ad is playing through. Returns the release function --
+ * see `useHoldSoundsWhile`.
+ */
+export function holdSoundsForAd(): () => void {
+  adHolds += 1;
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    adHolds -= 1;
+  };
+}
+
 /** Fire-and-forget: safe to call from any handler, never throws. */
 export function playSound(id: SoundId): void {
-  if (!enabled) return;
+  if (!enabled || adHolds > 0) return;
   const pool = players[id];
   if (!pool || pool.length === 0) return;
 

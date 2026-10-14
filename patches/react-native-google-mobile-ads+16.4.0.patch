@@ -11,7 +11,7 @@ index aa800e4..a3647fd 100644
  
  @end
 diff --git a/node_modules/react-native-google-mobile-ads/ios/RNGoogleMobileAds/RNGoogleMobileAdsCommon.mm b/node_modules/react-native-google-mobile-ads/ios/RNGoogleMobileAds/RNGoogleMobileAdsCommon.mm
-index 0d85b45..c49b331 100644
+index 0d85b45..21f09a1 100644
 --- a/node_modules/react-native-google-mobile-ads/ios/RNGoogleMobileAds/RNGoogleMobileAdsCommon.mm
 +++ b/node_modules/react-native-google-mobile-ads/ios/RNGoogleMobileAds/RNGoogleMobileAdsCommon.mm
 @@ -207,7 +207,7 @@ + (GADAdSize)stringToAdSize:(NSString *)value
@@ -23,7 +23,7 @@ index 0d85b45..c49b331 100644
      }
      CGFloat viewWidth = adWidth > 0 ? MIN(frame.size.width, adWidth) : frame.size.width;
      if ([value isEqualToString:@"INLINE_ADAPTIVE_BANNER"]) {
-@@ -232,8 +232,45 @@ + (BOOL)isAdManagerUnit:(NSString *)unitId {
+@@ -232,8 +232,65 @@ + (BOOL)isAdManagerUnit:(NSString *)unitId {
    return [unitId hasPrefix:@"/"];
  }
  
@@ -31,11 +31,23 @@ index 0d85b45..c49b331 100644
 +// scene lifecycle (Expo `ios.enableSceneSupport`, default from SDK 58),
 +// `UIApplication.keyWindow` is deprecated and isn't guaranteed to return the
 +// active window -- presenting from the wrong one leaves full-screen ads (and
-+// the alerts they raise, like "close video?") unable to dismiss. Prefers the
-+// key window of the foreground-active scene, then the app delegate's window
-+// (Expo mirrors the scene window onto it), then the legacy `keyWindow`.
++// the alerts they raise, like "close video?") unable to dismiss.
++//
++// The key window alone isn't safe either: after `SKStoreReviewController`
++// requests a rating (even a throttled one), iOS can leave its own
++// presentation window as key, and an ad presented from it freezes. So only
++// the app's own normal-level windows are candidates: the app delegate's
++// window first (Expo mirrors the scene window onto it, and it hosts the RN
++// root), then a normal-level key window of the foreground-active scene, then
++// the legacy `keyWindow`.
+++ (BOOL)isAppContentWindow:(UIWindow *)window {
++  return window != nil && !window.isHidden && window.windowLevel == UIWindowLevelNormal &&
++         window.rootViewController != nil;
++}
++
 ++ (UIWindow *)activeWindow {
 +  UIApplication *application = [UIApplication sharedApplication];
++  UIWindow *delegateWindow = [application.delegate respondsToSelector:@selector(window)] ? application.delegate.window : nil;
 +  if (@available(iOS 13.0, *)) {
 +    for (UIScene *scene in application.connectedScenes) {
 +      if (scene.activationState != UISceneActivationStateForegroundActive ||
@@ -43,20 +55,28 @@ index 0d85b45..c49b331 100644
 +        continue;
 +      }
 +      UIWindowScene *windowScene = (UIWindowScene *)scene;
++      if (delegateWindow.windowScene == windowScene && [self isAppContentWindow:delegateWindow]) {
++        return delegateWindow;
++      }
 +      if (@available(iOS 15.0, *)) {
-+        if (windowScene.keyWindow) {
++        if ([self isAppContentWindow:windowScene.keyWindow]) {
 +          return windowScene.keyWindow;
 +        }
 +      }
 +      for (UIWindow *window in windowScene.windows) {
-+        if (window.isKeyWindow) {
++        if (window.isKeyWindow && [self isAppContentWindow:window]) {
++          return window;
++        }
++      }
++      for (UIWindow *window in windowScene.windows) {
++        if ([self isAppContentWindow:window]) {
 +          return window;
 +        }
 +      }
 +    }
 +  }
-+  if ([application.delegate respondsToSelector:@selector(window)] && application.delegate.window) {
-+    return application.delegate.window;
++  if ([self isAppContentWindow:delegateWindow]) {
++    return delegateWindow;
 +  }
 +#pragma clang diagnostic push
 +#pragma clang diagnostic ignored "-Wdeprecated-declarations"

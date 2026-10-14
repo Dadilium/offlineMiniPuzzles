@@ -4,7 +4,7 @@
  *
  * Run with: npx tsx src/games/arrows/__scripts__/engine.check.ts
  */
-import { aimsAtItself, analyzeClearing, arrowNearPoint, buildOwnerGrid, COMBO_IDLE, COMBO_WINDOW_MS, freeArrowIds, isCleared, launchOutcome, nextCombo, sanitizeRemoved, sparkleCountFor, toCellIndex } from '../engine';
+import { aimsAtItself, analyzeClearing, arrowNearPoint, buildOwnerGrid, COMBO_IDLE, COMBO_WINDOW_MS, continuedBoard, freeArrowIds, isCleared, launchOutcome, MAX_LIVES, nextCombo, sanitizeRemoved, sparkleCountFor, toCellIndex } from '../engine';
 import { createLevelForIndexRobust, difficultyParams, nextSkillRating } from '../generation';
 import type { ArrowsLevel } from '../types';
 
@@ -115,6 +115,11 @@ for (let rating = 1; rating <= 150; rating++) {
 }
 results.push(check('difficulty params rise monotonically with rating', monotonic));
 results.push(check('a tier floor keeps its tuned params', difficultyParams(60).rowsRange[0] === 27 && difficultyParams(60).minRounds === 11));
+
+// Continue: hearts refill, launched arrows stay gone.
+const continued = continuedBoard({ removed: [2, 1], livesLeft: 0 });
+results.push(check('continue refills every heart', continued.livesLeft === MAX_LIVES));
+results.push(check('continue keeps the launched arrows off the board', continued.removed.join(',') === '2,1'));
 
 const failed = results.filter((ok) => !ok).length;
 console.log(`\n${results.length - failed}/${results.length} checks passed`);

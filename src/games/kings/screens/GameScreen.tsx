@@ -3,6 +3,7 @@ import { ActivityIndicator, InteractionManager, Text, View } from 'react-native'
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import IconButton from '../../../components/IconButton';
+import ResetLevelButton from '../../../components/ResetLevelButton';
 import GameActionButton from '../../../components/GameActionButton';
 import GameScreenLayout from '../../../components/GameScreenLayout';
 import { useToast } from '../../../components/Toast';
@@ -186,7 +187,7 @@ export default function GameScreen({ route, navigation }: Props) {
       headerRight={
         <>
           <IconButton name="help" onPress={replayTutorial} accessibilityLabel={tc('actions.replayTutorial')} />
-          <IconButton name="refresh-outline" onPress={() => resetLevel(levelIndex)} accessibilityLabel={tc('actions.resetLevel')} />
+          <ResetLevelButton onReset={() => resetLevel(levelIndex)} />
         </>
       }
       controls={

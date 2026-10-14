@@ -32,6 +32,10 @@
     "winSubtitle": "Every arrow found its way out — next board unlocked.",
     "failTitle": "Out of hearts",
     "failSubtitle": "Too many crashes. Restart the board and try a new route.",
-    "retry": "Try again"
+    "failSubtitleContinue": "Too many crashes. Keep going from here, or restart the board.",
+    "retry": "Try again",
+    "continue": "Continue",
+    "continueAdNote": "Watch an ad to refill your hearts and keep this board.",
+    "continueAdLoading": "Loading ad…"
   }
 }

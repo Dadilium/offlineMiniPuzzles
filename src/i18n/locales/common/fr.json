@@ -87,6 +87,12 @@
     "backToHub": "Retour à l'accueil",
     "backToLibrary": "Retour à la ludothèque"
   },
+  "resetConfirm": {
+    "title": "Recommencer ce niveau ?",
+    "message": "Votre progression sur cette grille sera perdue.",
+    "confirmAction": "Recommencer",
+    "cancelAction": "Continuer"
+  },
   "tutorial": {
     "skip": "PASSER",
     "back": "Retour",

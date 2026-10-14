@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import GameActionButton from '../../../components/GameActionButton';
 import GameScreenLayout from '../../../components/GameScreenLayout';
 import IconButton from '../../../components/IconButton';
+import ResetLevelButton from '../../../components/ResetLevelButton';
 import LevelFailedOverlay from '../../../components/LevelFailedOverlay';
 import { useToast } from '../../../components/Toast';
 import WinOverlay from '../../../components/WinOverlay';
@@ -15,6 +16,7 @@ import { ARROWS_RETRY_AD_SCHEDULE } from '../../../config/ads';
 import { useHintGate } from '../../../ads/useHintGate';
 import { useInterstitialAtLevelStart, useInterstitialOnAction, useInterstitialOnComplete } from '../../../ads/useInterstitialOnComplete';
 import { useLatestRef } from '../../../utils/useLatestRef';
+import { useRewardedAction } from '../../../ads/useRewardedAction';
 import { useRewardedSkip } from '../../../ads/useRewardedSkip';
 import DailyLoading from '../../../daily/DailyLoading';
 import { useExitToOrigin } from '../../../daily/navigation';
@@ -46,6 +48,7 @@ export default function GameScreen({ route, navigation }: Props) {
     launchArrow,
     registerBump,
     retryLevel,
+    continueLevel,
     hintCandidates,
     giveHint,
     resetLevel,
@@ -166,6 +169,17 @@ export default function GameScreen({ route, navigation }: Props) {
     if (!daily) notifyRetry();
   }
 
+  // Continuing keeps the board as it was and refills the hearts -- always
+  // behind a rewarded ad, so it never stacks with the retry interstitial.
+  // Dailies don't offer it: their solve stats should reflect a clean run.
+  const { request: requestContinue, isAdReady: isContinueAdReady } = useRewardedAction(
+    'continue',
+    useCallback(() => {
+      continueLevel(levelIndex);
+      posthog?.capture('puzzle_level_continued', { game_id: 'arrows', level_index: levelIndex + 1 });
+    }, [continueLevel, levelIndex])
+  );
+
   function attemptHint(): boolean {
     if (outOfLives || win) {
       showToast(t('game.hintFailToast'));
@@ -230,7 +244,7 @@ export default function GameScreen({ route, navigation }: Props) {
       headerRight={
         <>
           <IconButton name="help" onPress={replayTutorial} accessibilityLabel={tc('actions.replayTutorial')} />
-          <IconButton name="refresh-outline" onPress={onResetPress} accessibilityLabel={tc('actions.resetLevel')} />
+          <ResetLevelButton onReset={onResetPress} />
         </>
       }
       controls={
@@ -259,9 +273,20 @@ export default function GameScreen({ route, navigation }: Props) {
             visible={outOfLives}
             badge="💔"
             title={t('game.failTitle')}
-            subtitle={t('game.failSubtitle')}
+            subtitle={daily ? t('game.failSubtitle') : t('game.failSubtitleContinue')}
             retryLabel={t('game.retry')}
             onRetry={onRetry}
+            continueAction={
+              daily
+                ? undefined
+                : {
+                    label: t('game.continue'),
+                    adNote: t('game.continueAdNote'),
+                    loadingLabel: t('game.continueAdLoading'),
+                    isAdReady: isContinueAdReady,
+                    onPress: requestContinue,
+                  }
+            }
           />
         </>
       }

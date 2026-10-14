@@ -2,7 +2,7 @@ import * as Haptics from 'expo-haptics';
 import { useCallback } from 'react';
 import { composeProviders, dailyFromRobust, toDailyStoreConfig } from '../../../daily/dailyStore';
 import { createProgressStore, type DifficultyControls, type ProgressStore, type ProgressStoreConfig } from '../../../state/createProgressStore';
-import { buildOwnerGrid, freeArrowIds, launchOutcome, MAX_LIVES, sanitizeRemoved } from '../engine';
+import { buildOwnerGrid, continuedBoard, freeArrowIds, launchOutcome, MAX_LIVES, sanitizeRemoved } from '../engine';
 import { ARROWS_TIERS, createLevelForIndexRobustAsync, fingerprintArrows, INITIAL_SKILL_RATING, nextSkillRating, type SkillRating } from '../generation';
 import type { ArrowsLevel, ArrowsPlayerState, LaunchOutcome } from '../types';
 import { playSound } from '../../../sound/soundEngine';
@@ -114,6 +114,9 @@ interface ArrowsProgressContextValue {
   /** Fresh board + full hearts after running out -- keeps the hearts lost so
    * far (skill input) and hints used, unlike a full `resetLevel`. */
   retryLevel: (levelIndex: number) => void;
+  /** Full hearts on the same board after running out (granted by a rewarded
+   * ad) -- launched arrows stay gone, hearts lost so far still count. */
+  continueLevel: (levelIndex: number) => void;
   /** Arrows a hint may launch right now (any free arrow is always safe). */
   hintCandidates: (levelIndex: number) => number[];
   /** Launches `arrowId` as a hint, counting it against the level. */
@@ -199,6 +202,16 @@ function useBoundProgress(s: ProgressStore<ArrowsLevel, ArrowsCustom>): ArrowsPr
     [getCurrent, commit]
   );
 
+  const continueLevel = useCallback(
+    (levelIndex: number) => {
+      const current = getCurrent();
+      const board = current.custom.boardByLevel[levelIndex];
+      if (!board || board.livesLeft > 0) return;
+      commit({ ...current, custom: withBoard(current.custom, levelIndex, continuedBoard(board)) });
+    },
+    [getCurrent, commit]
+  );
+
   const hintCandidates = useCallback(
     (levelIndex: number): number[] => {
       const current = getCurrent();
@@ -221,6 +234,7 @@ function useBoundProgress(s: ProgressStore<ArrowsLevel, ArrowsCustom>): ArrowsPr
     launchArrow,
     registerBump,
     retryLevel,
+    continueLevel,
     hintCandidates,
     giveHint,
     resetLevel: s.resetLevel,

@@ -6,7 +6,7 @@
 // then straight on in the direction it points, like a snake. Its body only
 // ever re-traces cells it already owns, so the only cells that can stop it
 // are the ones straight ahead of its head (its "ray"), out to the board edge.
-import type { Arrow, ArrowsLevel, CellIndex, LaunchOutcome, Vec } from './types';
+import type { Arrow, ArrowsLevel, ArrowsPlayerState, CellIndex, LaunchOutcome, Vec } from './types';
 
 export const MAX_LIVES = 3;
 
@@ -198,6 +198,12 @@ export function sanitizeRemoved(level: ArrowsLevel, raw: unknown): number[] {
     if (typeof id === 'number' && Number.isInteger(id) && id >= 0 && id < level.arrows.length) seen.add(id);
   }
   return [...seen];
+}
+
+/** "Continue" after running out of hearts: every launched arrow stays off
+ * the board, only the hearts are refilled. */
+export function continuedBoard(board: ArrowsPlayerState): ArrowsPlayerState {
+  return { removed: board.removed, livesLeft: MAX_LIVES };
 }
 
 // ---- Combo streak --------------------------------------------------------

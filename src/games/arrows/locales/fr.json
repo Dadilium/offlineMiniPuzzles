@@ -32,6 +32,10 @@
     "winSubtitle": "Chaque flèche a trouvé la sortie — prochain plateau débloqué.",
     "failTitle": "Plus de cœurs",
     "failSubtitle": "Trop de collisions. Recommencez le plateau et essayez un autre chemin.",
-    "retry": "Réessayer"
+    "failSubtitleContinue": "Trop de collisions. Continuez d'ici ou recommencez le plateau.",
+    "retry": "Réessayer",
+    "continue": "Continuer",
+    "continueAdNote": "Regardez une pub pour récupérer vos cœurs et garder cette grille.",
+    "continueAdLoading": "Chargement de la pub…"
   }
 }

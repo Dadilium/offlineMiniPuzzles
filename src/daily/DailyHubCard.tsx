@@ -68,19 +68,36 @@ export default function DailyHubCard({ dayNumber, tier, streak, status, elapsedM
 
         <View style={styles.body}>
           <View style={styles.titleRow}>
-            <Text style={styles.eyebrow}>{t('daily.eyebrow', { date: formatDailyDate(t, dayNumber) })}</Text>
-            <Text style={[styles.tier, { color: accentColor }]}>{t(`difficulty.tiers.${tier}`)}</Text>
-            {streak > 0 && <Text style={styles.streak}>🔥 {streak}</Text>}
+            <Text style={styles.eyebrow} numberOfLines={1}>
+              {t('daily.eyebrow', { date: formatDailyDate(t, dayNumber) })}
+            </Text>
+            <Text style={[styles.tier, { color: accentColor }]} numberOfLines={1}>
+              {t(`difficulty.tiers.${tier}`)}
+            </Text>
           </View>
-          <Text style={styles.subtitle} numberOfLines={1}>
-            {subtitle}
-          </Text>
+          <View style={styles.subtitleRow}>
+            <Text style={styles.subtitle} numberOfLines={1}>
+              {subtitle}
+            </Text>
+            {streak > 0 && (
+              <View style={styles.streakChip}>
+                <Text style={styles.streak}>🔥 {streak}</Text>
+              </View>
+            )}
+          </View>
         </View>
 
-        <View style={[styles.action, { backgroundColor: solved ? colors.surface3 : accentColor }]}>
-          {solved && <Ionicons name="share-outline" size={14} color={colors.text} />}
-          <Text style={[styles.actionText, { color: solved ? colors.text : '#fff' }]}>{actionLabel}</Text>
-        </View>
+        {solved ? (
+          // Icon-only once solved: the card already reads "Solved in ...", and
+          // a label here crowded the date, tier and streak off their line.
+          <Animated.View key="share" entering={ZoomIn.springify()} style={[styles.iconAction, { backgroundColor: colors.surface3 }]}>
+            <Ionicons name="share-outline" size={18} color={colors.text} />
+          </Animated.View>
+        ) : (
+          <View style={[styles.action, { backgroundColor: accentColor }]}>
+            <Text style={styles.actionText}>{actionLabel}</Text>
+          </View>
+        )}
       </Pressable>
     </Animated.View>
   );
@@ -113,10 +130,13 @@ const useStyles = createThemedStyles((colors) => ({
   },
   body: { flex: 1, minWidth: 0 },
   titleRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-  eyebrow: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.5, textTransform: 'uppercase', color: colors.textDim },
-  tier: { fontFamily: fonts.display, fontSize: 13, fontWeight: '700' },
-  streak: { fontSize: 12, fontWeight: '600', color: colors.text },
-  subtitle: { fontSize: 12.5, color: colors.textDim, marginTop: 3 },
-  action: { flexDirection: 'row', alignItems: 'center', gap: 5, borderRadius: radii.sm, paddingVertical: 8, paddingHorizontal: 13 },
-  actionText: { fontWeight: '600', fontSize: 13 },
+  eyebrow: { flexShrink: 1, fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase', color: colors.textDim },
+  tier: { flexShrink: 0, fontFamily: fonts.display, fontSize: 13, fontWeight: '700' },
+  subtitleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
+  subtitle: { flexShrink: 1, fontSize: 12.5, color: colors.textDim },
+  streakChip: { borderRadius: 999, paddingHorizontal: 6, paddingVertical: 1, backgroundColor: colors.surface2 },
+  streak: { fontSize: 11.5, fontWeight: '600', color: colors.text },
+  action: { borderRadius: radii.sm, paddingVertical: 8, paddingHorizontal: 13 },
+  actionText: { fontWeight: '600', fontSize: 13, color: '#fff' },
+  iconAction: { width: 38, height: 38, borderRadius: radii.sm, alignItems: 'center', justifyContent: 'center' },
 }));

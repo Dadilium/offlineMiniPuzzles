@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import GameActionButton from '../../../components/GameActionButton';
 import GameScreenLayout from '../../../components/GameScreenLayout';
 import IconButton from '../../../components/IconButton';
+import ResetLevelButton from '../../../components/ResetLevelButton';
 import { useToast } from '../../../components/Toast';
 import WinOverlay from '../../../components/WinOverlay';
 import { posthog } from '../../../config/posthog';
@@ -150,7 +151,7 @@ export default function GameScreen({ route, navigation }: Props) {
       headerRight={
         <>
           <IconButton name="help" onPress={replayTutorial} accessibilityLabel={tc('actions.replayTutorial')} />
-          <IconButton name="refresh-outline" onPress={() => resetLevel(levelIndex)} accessibilityLabel={tc('actions.resetLevel')} />
+          <ResetLevelButton onReset={() => resetLevel(levelIndex)} />
         </>
       }
       controls={

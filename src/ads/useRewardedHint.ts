@@ -1,7 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react';
-import { useRewardedAd } from 'react-native-google-mobile-ads';
-import { adUnitIds } from '../config/ads';
-import { posthog } from '../config/posthog';
+import { useRewardedAction } from './useRewardedAction';
 
 interface UseRewardedHintResult {
   /** Shows the rewarded ad if one is loaded; does nothing (caller should
@@ -10,37 +7,9 @@ interface UseRewardedHintResult {
   isAdReady: boolean;
 }
 
-/** Same shape as `useRewardedSkip` -- shares the single `rewarded` ad unit
- * since there's no separate hint-specific unit configured. Reloads
- * automatically after every close so the next request has an ad ready. */
+/** Gates an extra hint behind a rewarded ad -- see useRewardedAction. Shares
+ * the single `rewarded` ad unit since there's no hint-specific one. */
 export function useRewardedHint(onHintGranted: () => void): UseRewardedHintResult {
-  const { isLoaded, isEarnedReward, isClosed, load, show } = useRewardedAd(adUnitIds.rewarded);
-  const grantedRef = useRef(false);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  useEffect(() => {
-    if (isEarnedReward && !grantedRef.current) {
-      grantedRef.current = true;
-      posthog?.capture('ad_rewarded_completed', { placement: 'hint' });
-      onHintGranted();
-    }
-  }, [isEarnedReward, onHintGranted]);
-
-  useEffect(() => {
-    if (isClosed) {
-      grantedRef.current = false;
-      load();
-    }
-  }, [isClosed, load]);
-
-  const requestHintAd = useCallback(() => {
-    if (!isLoaded) return;
-    posthog?.capture('ad_rewarded_shown', { placement: 'hint' });
-    show();
-  }, [isLoaded, show]);
-
-  return { requestHintAd, isAdReady: isLoaded };
+  const { request, isAdReady } = useRewardedAction('hint', onHintGranted);
+  return { requestHintAd: request, isAdReady };
 }
