@@ -7,6 +7,7 @@ import { shikakuGame } from './shikaku';
 import { findWordsGame } from './find-words';
 import { arrowsGame } from './arrows';
 import { tarotGame } from './tarot';
+import { wordWheelGame } from './word-wheel';
 import type { ComingSoonEntry, GameModule } from './types';
 
 // Add new games here as they're built, e.g.:
@@ -14,6 +15,7 @@ import type { ComingSoonEntry, GameModule } from './types';
 //   export const games: GameModule[] = [kingsGame, newGame];
 export const games: GameModule[] = [
   tarotGame,
+  wordWheelGame,
   arrowsGame,
   shikakuGame,
   findWordsGame,

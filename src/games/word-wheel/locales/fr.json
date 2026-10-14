@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "name": "Roue des mots",
+    "tag": "Formez des mots avec une roue de lettres"
+  },
+  "hub": {
+    "tagline": "Faites glisser votre doigt sur les lettres pour former des mots et remplir la grille. Tous les mots utilisent les mêmes lettres — et les vrais mots absents de la grille comptent comme mots bonus."
+  },
+  "tutorial": {
+    "all": [
+      {
+        "title": "Glissez sur les lettres pour former un mot",
+        "desc": "Touchez une lettre puis glissez vers les suivantes sans lever le doigt. Revenez sur la lettre précédente pour l'annuler, puis relâchez pour proposer le mot."
+      },
+      {
+        "title": "Les mots trouvés remplissent la grille",
+        "desc": "Si votre mot est dans la grille, ses lettres s'y envolent. Trouvez tous les mots de la grille pour terminer le niveau."
+      },
+      {
+        "title": "Les mots bonus rapportent des indices",
+        "desc": "Les vrais mots absents de la grille sont gardés comme mots bonus — tous les 10, un indice gratuit. Bloqué ? Mélangez la roue pour y voir plus clair."
+      }
+    ]
+  },
+  "game": {
+    "levelTitle": "Niveau {{number}}",
+    "winTitle": "Grille complète",
+    "winSubtitle": "Tous les mots trouvés — roue suivante débloquée.",
+    "shuffle": "Mélanger",
+    "shuffleLabel": "Mélanger les lettres",
+    "bonus": "Bonus",
+    "bonusLabel": "Mots bonus, {{progress}} sur {{goal}} vers un indice gratuit",
+    "bonusTitle": "Mots bonus",
+    "bonusEmpty": "Les vrais mots absents de la grille s'affichent ici.",
+    "bonusProgress": "{{progress}} / {{goal}} vers votre prochain indice gratuit",
+    "bonusClose": "Fermer",
+    "hintEarned": "10 mots bonus — indice gratuit gagné !"
+  }
+}

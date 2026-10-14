@@ -25,6 +25,7 @@ import * as findWords from '../../games/find-words/generation';
 import * as kings from '../../games/kings/generation';
 import * as matchingNumbers from '../../games/matching-numbers/generation';
 import * as shikaku from '../../games/shikaku/generation';
+import * as wordWheel from '../../games/word-wheel/generation';
 
 interface DailyGame {
   id: string;
@@ -68,6 +69,14 @@ const GAMES: DailyGame[] = [
       id: `find-words(${lang})`,
       build: dailyFromRobust((idx, r, recent) => findWords.createLevelForIndexRobust(idx, r as findWords.SkillRating, lang, recent, [])),
       fingerprint: (l) => findWords.fingerprintFindWords(l.rows, l.cols, l.placements),
+    })
+  ),
+  ...(['en', 'fr'] as const).map(
+    (lang): DailyGame => ({
+      id: `word-wheel(${lang})`,
+      build: dailyFromRobust((idx, r, recent) => wordWheel.createLevelForIndexRobust(idx, r as wordWheel.SkillRating, lang, recent)),
+      // Wheel order + full layout: the whole board must be identical, not just the letters.
+      fingerprint: (l) => `${l.letters.join('')}|${JSON.stringify(l.slots)}`,
     })
   ),
   {

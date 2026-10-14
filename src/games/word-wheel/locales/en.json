@@ -1,0 +1,39 @@
+{
+  "meta": {
+    "name": "Word Wheel",
+    "tag": "Spell words from a wheel of letters"
+  },
+  "hub": {
+    "tagline": "Slide your finger across the letters to spell words and fill the crossword. Every grid word uses the same few letters — and real words that aren't in the grid count as bonus words."
+  },
+  "tutorial": {
+    "all": [
+      {
+        "title": "Slide across the letters to spell a word",
+        "desc": "Touch a letter and slide to the next ones without lifting your finger. Slide back to the previous letter to undo it, then let go to try the word."
+      },
+      {
+        "title": "Found words fill the crossword",
+        "desc": "When your word is in the grid, its letters fly into place. Fill every word in the grid to finish the level."
+      },
+      {
+        "title": "Bonus words earn free hints",
+        "desc": "Real words that aren't in the grid are saved as bonus words — every 10 earn you a free hint. Stuck? Shuffle the wheel for a fresh look."
+      }
+    ]
+  },
+  "game": {
+    "levelTitle": "Level {{number}}",
+    "winTitle": "Grid complete",
+    "winSubtitle": "Every word found — next wheel unlocked.",
+    "shuffle": "Shuffle",
+    "shuffleLabel": "Shuffle the letters",
+    "bonus": "Bonus",
+    "bonusLabel": "Bonus words, {{progress}} of {{goal}} toward a free hint",
+    "bonusTitle": "Bonus words",
+    "bonusEmpty": "Real words that aren't in the grid land here.",
+    "bonusProgress": "{{progress}} / {{goal}} toward your next free hint",
+    "bonusClose": "Close",
+    "hintEarned": "10 bonus words — free hint earned!"
+  }
+}

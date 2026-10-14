@@ -7,6 +7,7 @@ import type { ShikakuStackParamList } from '../games/shikaku/navigation';
 import type { FindWordsStackParamList } from '../games/find-words/navigation';
 import type { ArrowsStackParamList } from '../games/arrows/navigation';
 import type { TarotStackParamList } from '../games/tarot/navigation';
+import type { WordWheelStackParamList } from '../games/word-wheel/navigation';
 
 // Root stack = Library + every game's screens merged in. Each game module
 // declares its own param list (see games/kings/navigation.ts) which gets
@@ -23,4 +24,5 @@ export type RootStackParamList = {
   ShikakuStackParamList &
   FindWordsStackParamList &
   ArrowsStackParamList &
-  TarotStackParamList;
+  TarotStackParamList &
+  WordWheelStackParamList;

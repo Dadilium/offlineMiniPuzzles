@@ -1,10 +1,11 @@
 import React from 'react';
-import { Linking, ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Alert, Linking, ScrollView, Switch, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
 import TopBar from '../components/TopBar';
+import { useToast } from '../components/Toast';
 import { SUPPORTED_LANGUAGES } from '../i18n';
 import { setStoredLanguage } from '../i18n/languagePreference';
 import { fonts, radii, spacing } from '../theme/tokens';
@@ -36,6 +37,13 @@ const PREVIEW_ASPECT_RATIO = 0.72;
 
 export default function SettingsScreen({ navigation }: Props) {
   const { t, i18n } = useTranslation();
+  const { showToast } = useToast();
+
+  // openURL rejects when iOS refuses the hand-off (e.g. right after an ad
+  // overlay) -- tell the player instead of a silent no-op.
+  function openPrivacyPolicy() {
+    Linking.openURL(PRIVACY_POLICY_URL).catch(() => showToast(t('settings.linkOpenFailed')));
+  }
   const { colors, scheme, setMode } = useTheme();
   const styles = useStyles();
   const reminders = useDailyReminders();
@@ -156,7 +164,7 @@ export default function SettingsScreen({ navigation }: Props) {
         <TouchableOpacity
           style={styles.card}
           activeOpacity={0.75}
-          onPress={() => Linking.openURL(PRIVACY_POLICY_URL)}
+          onPress={openPrivacyPolicy}
         >
           <View style={styles.rowBetween}>
             <View style={styles.flexShrink}>
@@ -164,6 +172,22 @@ export default function SettingsScreen({ navigation }: Props) {
               <Text style={styles.sub}>{t('settings.privacyPolicySub')}</Text>
             </View>
             <Ionicons name="open-outline" size={18} color={colors.textFaint} />
+          </View>
+        </TouchableOpacity>
+
+        {/* Required attribution for bundled third-party data (Word Wheel's
+            dictionaries: SCOWL's notice, Grammalecte's MPL 2.0 source link). */}
+        <TouchableOpacity
+          style={styles.card}
+          activeOpacity={0.75}
+          onPress={() => Alert.alert(t('settings.creditsLabel'), t('settings.creditsBody'))}
+        >
+          <View style={styles.rowBetween}>
+            <View style={styles.flexShrink}>
+              <Text style={styles.label}>{t('settings.creditsLabel')}</Text>
+              <Text style={styles.sub}>{t('settings.creditsSub')}</Text>
+            </View>
+            <Ionicons name="information-circle-outline" size={18} color={colors.textFaint} />
           </View>
         </TouchableOpacity>
       </ScrollView>

@@ -32,10 +32,14 @@
     "gameProgressSub": "Sauvegarder, restaurer ou réinitialiser votre progression",
     "privacyPolicyLabel": "Politique de confidentialité",
     "privacyPolicySub": "S'ouvre dans votre navigateur",
+    "linkOpenFailed": "Impossible d'ouvrir le lien. Veuillez réessayer.",
     "rateLabel": "Noter Puzzle Den",
     "rateSub": "Vous aimez les puzzles ? Un petit avis aide beaucoup",
     "soundLabel": "Effets sonores",
-    "soundSub": "Coupés quand votre téléphone est en mode silencieux"
+    "soundSub": "Coupés quand votre téléphone est en mode silencieux",
+    "creditsLabel": "Crédits",
+    "creditsSub": "Listes de mots et autres données tierces",
+    "creditsBody": "La liste de mots anglais de Roue des mots est dérivée de SCOWL (Spell Checker Oriented Word Lists), copyright 2000-2020 Kevin Atkinson et contributeurs, utilisée selon sa licence permissive (wordlist.aspell.net/scowl-readme).\n\nSa liste de mots français est dérivée du lexique Grammalecte, copyright Olivier R. et contributeurs de Dicollecte, utilisée selon la Mozilla Public License 2.0. Source : grammalecte.net"
   },
   "gameProgress": {
     "eyebrow": "Réglages",

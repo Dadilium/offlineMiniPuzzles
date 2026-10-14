@@ -1,6 +1,6 @@
 # Word Wheel (Wordscapes-style)
 
-**Status:** steps 1-5 done 2026-10-15 (word lists, generator, engine, wheel + pill, grid + fly-in). Screens/wiring (step 6) next. Not yet on device.
+**Status:** steps 1-6 done 2026-10-15. The game is playable and registered (first in the Library, `isNew`). Device testing and tuning next (step 7: tutorial/CardArt polish after play-testing).
 **Game id:** `word-wheel` (working name, avoids the "Wordscapes" trademark)
 
 ## The game
@@ -129,6 +129,25 @@ Each range goes from its low end at the bottom of the tier's rating band to its 
 ## Wiring (same as every game)
 - `index.tsx`, `CardArt`, `navigation.ts`, Hub/LevelList/Game/Tutorial screens, `locales/en.json` + `fr.json`, `supportsDaily`, `isNew`, plus the registry entry.
 - Ads: interstitial at level start, rewarded hint, rewarded skip. Same hooks as Find Words.
+
+**As built (step 6):**
+- **Module:** `index.tsx` and `navigation.ts` (`WordWheelHub/Levels/Tutorial/Game`; swipe-back is off on Game).
+  - Registered in `registry.ts` (first), `navigation/types.ts`, `i18n/index.ts` (`word-wheel` namespace, EN/FR) and `config/ads.ts` (GameId; interstitial first 3, every 2, same as Find Words).
+- **State:** `state/useWordWheelProgress.ts` uses `createProgressStore` + a daily store (`@signal-arcade/word-wheel/progress/v1`).
+  - The pure rules are in `state/progressRules.ts`. `custom` = `{ playerByLevel, lifetimeBonus, creditedBonus }`.
+  - Each bonus word is credited once per board (`"<level>"` / `"daily:<day>"`). The record survives resets and replays, so hints can't be farmed.
+  - Bonus credit always goes to the regular store, so levels and dailies share one lifetime count.
+  - `state/levelGuard.ts`: a structural shape check for saved levels.
+- **GameScreen:**
+  - The wheel corners hold Shuffle and Hint on the left (wallet/rewarded through `useHintGate`), and Bonus (badge = progress toward the next hint, opens `BonusWordsSheet`) and Skip (rewarded, hidden on dailies) on the right.
+  - Every 10th bonus word → `grantHint()` + toast + success haptic.
+  - Win: wait for the last word's flight → grid wave → `WinOverlay` + confetti + `win` sound.
+  - It also has the usual interstitial, daily session, auto-restart of completed levels, reset and tutorial replay.
+- **Hub / LevelList / Tutorial:** same structure as Find Words, with the `success` green accent.
+  - 3 tutorial steps, with diagrams built from the real `wheelGeometry`/`gridModel` (`components/TutorialDiagram.tsx`).
+- **Settings → Credits:** an alert with the SCOWL notice and the Grammalecte MPL 2.0 source link (EN/FR).
+- **Checks:** `state/__scripts__/progressRules.check.ts`. Word Wheel was added to `src/daily/__scripts__/dailyDeterminism.check.ts` (EN+FR, all deterministic).
+- **Verified:** typecheck, i18n:check, every check script, and an `expo export --platform ios` bundle. Not yet run on a device.
 
 ## Tooling
 - `tools/wordlists/` is a CLI that builds `wordbanks/{en,fr}.{targets,valid}.ts` from the source lists. It filters by length/charset, strips accents, applies a profanity blocklist, and dedupes.

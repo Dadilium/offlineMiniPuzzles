@@ -57,7 +57,10 @@ export default function WordWheelBoard({
   const [gridBox, setGridBox] = useState({ width: 0, height: 0 });
   const [liveWord, setLiveWord] = useState('');
   const [feedback, setFeedback] = useState<PillFeedback | null>(null);
-  const [landing, setLanding] = useState<SlotEvent | null>(null);
+  // `foundKey` ties the landing to the board it produced: once `found`
+  // changes for any other reason (a hint completing a word), the landing no
+  // longer applies and those cells fill straight away.
+  const [landing, setLanding] = useState<(SlotEvent & { foundKey: string }) | null>(null);
   const [pulse, setPulse] = useState<SlotEvent | null>(null);
 
   const gridRef = useRef<CrosswordGridHandle>(null);
@@ -87,7 +90,7 @@ export default function WordWheelBoard({
       // Without measurements the cells still fill on the same schedule;
       // only the flight itself is skipped.
       if (from && to && from.length === to.length) flightRef.current?.launch({ letters: [...word], from, to });
-      setLanding({ slotIndex: outcome.slotIndex, id });
+      setLanding({ slotIndex: outcome.slotIndex, id, foundKey: next.found.join() });
       playSound('match');
       void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     } else if (outcome.kind === 'already-found') {
@@ -129,6 +132,7 @@ export default function WordWheelBoard({
   };
 
   const diameter = box.width > 0 ? wheelDiameterFor(box.width, box.height) : 0;
+  const activeLanding = landing && landing.foundKey === state.found.join() ? landing : null;
 
   return (
     <View style={styles.board} onLayout={onBoxLayout}>
@@ -140,7 +144,7 @@ export default function WordWheelBoard({
           width={gridBox.width}
           height={gridBox.height}
           accent={accent}
-          landing={landing}
+          landing={activeLanding}
           pulse={pulse}
           celebrate={celebrate}
           onCelebrationDone={onCelebrationDone}
@@ -175,6 +179,7 @@ export default function WordWheelBoard({
 const useStyles = createThemedStyles(() => ({
   board: {
     flex: 1,
+    alignSelf: 'stretch',
     paddingBottom: SECTION_GAP,
   },
   gridArea: {

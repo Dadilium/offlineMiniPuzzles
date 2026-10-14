@@ -32,10 +32,14 @@
     "gameProgressSub": "Back up, restore or reset your progress",
     "privacyPolicyLabel": "Privacy Policy",
     "privacyPolicySub": "Opens in your browser",
+    "linkOpenFailed": "Couldn't open the link. Please try again.",
     "rateLabel": "Rate Puzzle Den",
     "rateSub": "Enjoying the puzzles? A quick review helps a lot",
     "soundLabel": "Sound effects",
-    "soundSub": "Muted when your phone is on silent"
+    "soundSub": "Muted when your phone is on silent",
+    "creditsLabel": "Credits",
+    "creditsSub": "Word lists and other third-party data",
+    "creditsBody": "Word Wheel's English word list is derived from SCOWL (Spell Checker Oriented Word Lists), copyright 2000-2020 Kevin Atkinson and contributors, used under its permissive license (wordlist.aspell.net/scowl-readme).\n\nIts French word list is derived from the Grammalecte lexicon, copyright Olivier R. and Dicollecte contributors, used under the Mozilla Public License 2.0. Source: grammalecte.net"
   },
   "gameProgress": {
     "eyebrow": "Settings",

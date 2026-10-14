@@ -26,6 +26,8 @@ import tarotEn from '../games/tarot/locales/en.json';
 import tarotFr from '../games/tarot/locales/fr.json';
 import relayEn from '../games/relay/locales/en.json';
 import relayFr from '../games/relay/locales/fr.json';
+import wordWheelEn from '../games/word-wheel/locales/en.json';
+import wordWheelFr from '../games/word-wheel/locales/fr.json';
 
 export const SUPPORTED_LANGUAGES = ['en', 'fr'] as const;
 export type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
@@ -49,6 +51,7 @@ export const resources = {
     arrows: arrowsEn,
     tarot: tarotEn,
     relay: relayEn,
+    'word-wheel': wordWheelEn,
   },
   fr: {
     common: commonFr,
@@ -62,6 +65,7 @@ export const resources = {
     arrows: arrowsFr,
     tarot: tarotFr,
     relay: relayFr,
+    'word-wheel': wordWheelFr,
   },
 } as const;
 
