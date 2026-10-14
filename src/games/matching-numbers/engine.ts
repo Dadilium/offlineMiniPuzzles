@@ -77,6 +77,7 @@ export function valuesMatch(v: number, w: number): boolean {
 }
 
 export function attemptMatch(grid: GridValue[][], a: Cell, b: Cell): { ok: boolean; path?: Cell[] } {
+  if (!inBounds(grid, a.r, a.c) || !inBounds(grid, b.r, b.c)) return { ok: false };
   const va = grid[a.r][a.c];
   const vb = grid[b.r][b.c];
   if (va === null || vb === null || !valuesMatch(va, vb)) return { ok: false };
@@ -146,6 +147,17 @@ export function findFullyEmptyRows(grid: GridValue[][]): number[] {
 export function removeRows(grid: GridValue[][], rowIndices: number[]): GridValue[][] {
   const toRemove = new Set(rowIndices);
   return grid.filter((_, r) => !toRemove.has(r));
+}
+
+/**
+ * Where `cell` lands once `removeRows(grid, rowIndices)` runs -- shifted up by
+ * however many removed rows sat above it, or null if its own row was removed.
+ * Keeps UI-held coordinates (selection, hint) pointing at the same number.
+ */
+export function remapCellAfterRowRemoval(cell: Cell, rowIndices: number[]): Cell | null {
+  if (rowIndices.includes(cell.r)) return null;
+  const shift = rowIndices.filter((r) => r < cell.r).length;
+  return { r: cell.r - shift, c: cell.c };
 }
 
 function shuffleValues(values: number[], rng: () => number): number[] {

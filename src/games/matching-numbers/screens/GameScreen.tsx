@@ -20,12 +20,26 @@ import { useExitToOrigin } from '../../../daily/navigation';
 import { useDailySession } from '../../../daily/useDailySession';
 import MatchingNumbersGrid, { type PendingMatch } from '../components/MatchingNumbersGrid';
 import FailOverlay from '../components/FailOverlay';
-import { attemptMatch, computeWin, findFullyEmptyRows, hasLegalMove, MAX_ADD_NUMBERS } from '../engine';
+import { attemptMatch, computeWin, findFullyEmptyRows, hasLegalMove, MAX_ADD_NUMBERS, remapCellAfterRowRemoval } from '../engine';
 import type { MatchingNumbersStackParamList } from '../navigation';
 import { useMatchingNumbersDailyProgress, useMatchingNumbersProgress } from '../state/useMatchingNumbersProgress';
 import type { Cell } from '../types';
 
 type Props = NativeStackScreenProps<MatchingNumbersStackParamList, 'MatchingNumbersGame'>;
+
+function remapPair(pair: [Cell, Cell] | null, removedRows: number[]): [Cell, Cell] | null {
+  if (!pair) return null;
+  const a = remapCellAfterRowRemoval(pair[0], removedRows);
+  const b = remapCellAfterRowRemoval(pair[1], removedRows);
+  return a && b ? [a, b] : null;
+}
+
+function remapPendingMatch(match: PendingMatch | null, removedRows: number[]): PendingMatch | null {
+  const pair = match && remapPair([match.a, match.b], removedRows);
+  if (!match || !pair) return null;
+  const path = match.path.map((cell) => remapCellAfterRowRemoval(cell, removedRows)).filter((cell): cell is Cell => cell !== null);
+  return { a: pair[0], b: pair[1], path };
+}
 
 /** A level that takes this long forces the level-completion interstitial due, regardless of the count-based schedule. */
 const SLOW_LEVEL_MS = 2 * 60 * 1000;
@@ -142,15 +156,20 @@ export default function GameScreen({ route, navigation }: Props) {
   // Collapses every fully-emptied row as soon as it's noticed -- no artificial
   // hold. The visual shift/fade is entirely Reanimated's job now (`layout`
   // and `exiting` props in MatchingNumbersGrid, keyed by the stable ids
-  // above), decoupled from when the data actually updates, so there's no
-  // asynchronous "pending collapse" window left for a fast second tap to land
-  // in and capture coordinates that go stale -- see onCellPress/
-  // onAddNumbersPress, which no longer need to guard against one.
+  // above), decoupled from when the data actually updates. This still runs
+  // after paint, though, so a fast tap can land on the pre-collapse board and
+  // store a row index that's about to shift -- every coordinate held in state
+  // is remapped in the same batch as the collapse so it keeps pointing at the
+  // same number (a stale `selected` past the last row used to crash attemptMatch).
   useEffect(() => {
     if (!board) return;
     const emptyRows = findFullyEmptyRows(board);
     if (emptyRows.length === 0) return;
     rowIdsRef.current = rowIdsRef.current.filter((_, i) => !emptyRows.includes(i));
+    setSelected((prev) => prev && remapCellAfterRowRemoval(prev, emptyRows));
+    setHintPair((prev) => remapPair(prev, emptyRows));
+    setRejectedPair((prev) => remapPair(prev, emptyRows));
+    setPendingMatch((prev) => remapPendingMatch(prev, emptyRows));
     collapseRows(levelIndex, emptyRows);
   }, [board, levelIndex, collapseRows]);
 

@@ -20,6 +20,7 @@ import {
   visibleCells,
   type WordWheelPlayerState,
 } from '../engine';
+import { pillFeedbackKind } from '../feedback';
 import { createLevelForIndex, mulberry32, slotCells, wordBankFor } from '../generation';
 import type { WordWheelLevel } from '../types';
 
@@ -130,6 +131,17 @@ assert(repaired.revealed.join() === '0,1', 'revealed: drops cells outside the gr
 assert(repaired.wheel.join('') === level.letters.join(''), 'wheel: a non-permutation resets to the level letters');
 const kept = sanitizePlayerState({ ...solved, wheel: ['A', 'B', 'I', 'N', 'R'] }, level);
 assert(kept.wheel.join('') === 'ABINR' && kept.found.length === 3, 'a valid state survives sanitizing unchanged');
+
+// --- pill feedback ------------------------------------------------------------------
+assert(
+  pillFeedbackKind(submit(fresh, 'RAN').outcome) === 'target' &&
+    pillFeedbackKind(submit(fresh, 'BARN').outcome) === 'bonus' &&
+    pillFeedbackKind(submit(ran.state, 'RAN').outcome) === 'already' &&
+    pillFeedbackKind(submit(barn.state, 'BARN').outcome) === 'already' &&
+    pillFeedbackKind(submit(fresh, 'NIRBA').outcome) === 'invalid' &&
+    pillFeedbackKind(submit(fresh, 'BA').outcome) === 'dismiss',
+  'every outcome maps to a pill reaction (too-short just fades)'
+);
 
 // --- full play-throughs on generated levels ----------------------------------------------
 for (const language of ['en', 'fr'] as const) {

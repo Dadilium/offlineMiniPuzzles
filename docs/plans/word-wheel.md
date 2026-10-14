@@ -1,6 +1,6 @@
 # Word Wheel (Wordscapes-style)
 
-**Status:** steps 1-3 (word lists, generator, engine) done 2026-10-15; LetterWheel next
+**Status:** steps 1-4 done (word lists, generator, engine, LetterWheel + WordPill); grid + fly-in next. Not yet on device.
 **Game id:** `word-wheel` (working name, avoids the "Wordscapes" trademark)
 
 ## The game
@@ -88,6 +88,20 @@ Each range goes from its low end at the bottom of the tier's rating band to its 
   - Bonus words: opens a list modal.
 - **Win:** uses the existing `WinOverlay` + confetti. The last word's fly-in finishes before the overlay shows.
 - **Visuals:** app theme tokens and a soft per-tier gradient (decided).
+
+**As built (step 4):**
+- **`wheelGeometry.ts` (pure, worklet-safe):**
+  - Ring metrics. Discs shrink with letter count, and 7 letters still keep a 12px gap on a 300px wheel.
+  - The hit radius is 85% of the disc, so sliding past a neighbour doesn't select it.
+  - It also covers the tile ↔ position mapping (repeated letters handled), the clockwise shuffle spin, hit testing, and the path rules (append / step back / no reuse).
+  - Checks: `__scripts__/wheelGeometry.check.ts`.
+- **`LetterWheel`:**
+  - The RNGH Pan gesture runs fully on the UI thread. Only a path change crosses to JS, for haptics, the `tap` sound and the live word.
+  - The line is made of rotated rounded bars, with no SVG, and fades out on release.
+  - On a shuffle, a single `progress` value spins every tile clockwise to its new spot.
+  - A new level replays a scale-in entrance.
+- **`WordPill`:** grows as the word is built, then plays the result: pop (target), float up in gold (bonus), double pulse (already found), shake in red (invalid), or a plain fade (`dismiss`, for under 3 letters).
+- **`feedback.ts`:** `pillFeedbackKind(outcome)` maps an engine outcome to a pill reaction. It's checked in `engine.check.ts`.
 
 ## Wiring (same as every game)
 - `index.tsx`, `CardArt`, `navigation.ts`, Hub/LevelList/Game/Tutorial screens, `locales/en.json` + `fr.json`, `supportsDaily`, `isNew`, plus the registry entry.
