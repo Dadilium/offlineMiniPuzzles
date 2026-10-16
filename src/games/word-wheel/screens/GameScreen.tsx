@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { InteractionManager } from 'react-native';
+import { InteractionManager, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import * as Haptics from 'expo-haptics';
@@ -137,11 +137,16 @@ export default function GameScreen({ route, navigation }: Props) {
   }
 
   function handleSubmitted(next: WordWheelPlayerState, outcome: SubmitOutcome) {
-    savePlayerState(levelIndex, next);
-    if (outcome.kind !== 'bonus') return;
-    const earned = creditBonusWord(daily ? `daily:${levelIndex}` : String(levelIndex), outcome.word);
-    for (let i = 0; i < earned; i++) grantHint();
-    if (earned > 0) {
+    if (outcome.kind !== 'bonus') {
+      savePlayerState(levelIndex, next);
+      return;
+    }
+    const { counted, hintsEarned } = creditBonusWord(daily ? `daily:${levelIndex}` : String(levelIndex), outcome.word);
+    // A word an earlier play already counted is kept, but flagged, so the
+    // bonus sheet can say why it didn't move the counter.
+    savePlayerState(levelIndex, counted ? next : { ...next, repeatBonus: [...next.repeatBonus, outcome.word] });
+    for (let i = 0; i < hintsEarned; i++) grantHint();
+    if (hintsEarned > 0) {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       showToast(t('game.hintEarned'));
     }
@@ -213,6 +218,29 @@ export default function GameScreen({ route, navigation }: Props) {
           <ResetLevelButton onReset={onResetPress} />
         </>
       }
+      controls={
+        <View style={styles.controls}>
+          <GameActionButton
+            icon="shuffle"
+            caption={t('game.shuffle')}
+            accessibilityLabel={t('game.shuffleLabel')}
+            onPress={onShufflePress}
+            accentColor={accent}
+            disabled={win}
+          />
+          <GameActionButton.Hint onPress={onHintPress} accentColor={accent} hintCount={hintCount} disabled={win} />
+          <GameActionButton
+            icon="book"
+            caption={t('game.bonus')}
+            accessibilityLabel={t('game.bonusLabel', { progress: towardNextHint, goal: BONUS_WORDS_PER_HINT })}
+            badge={towardNextHint}
+            onPress={() => setBonusOpen(true)}
+            accentColor={accent}
+          />
+          {/* Kept mounted (hidden) on dailies and after the win so the row never reflows. */}
+          <GameActionButton.Skip onPress={onSkipPress} accentColor={accent} hidden={!!daily || revealWin} />
+        </View>
+      }
       winOverlay={
         <WinOverlay
           visible={revealWin}
@@ -239,40 +267,20 @@ export default function GameScreen({ route, navigation }: Props) {
         disabled={win}
         celebrate={celebrate}
         onCelebrationDone={handleCelebrationDone}
-        leftActions={
-          <>
-            <GameActionButton
-              icon="shuffle"
-              caption={t('game.shuffle')}
-              accessibilityLabel={t('game.shuffleLabel')}
-              onPress={onShufflePress}
-              accentColor={accent}
-              disabled={win}
-            />
-            <GameActionButton.Hint onPress={onHintPress} accentColor={accent} hintCount={hintCount} disabled={win} />
-          </>
-        }
-        rightActions={
-          <>
-            <GameActionButton
-              icon="book"
-              caption={t('game.bonus')}
-              accessibilityLabel={t('game.bonusLabel', { progress: towardNextHint, goal: BONUS_WORDS_PER_HINT })}
-              badge={towardNextHint}
-              onPress={() => setBonusOpen(true)}
-              accentColor={accent}
-            />
-            <GameActionButton.Skip onPress={onSkipPress} accentColor={accent} hidden={!!daily || revealWin} />
-          </>
-        }
       />
       <BonusWordsSheet
         visible={bonusOpen}
         words={board.bonus}
+        repeatWords={board.repeatBonus}
         progress={towardNextHint}
+        lifetimeTotal={lifetimeBonus}
         accent={accent}
         onClose={() => setBonusOpen(false)}
       />
     </GameScreenLayout>
   );
 }
+
+const styles = StyleSheet.create({
+  controls: { flexDirection: 'row', justifyContent: 'center', gap: 14 },
+});

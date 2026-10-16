@@ -78,6 +78,10 @@ checkBank('fr', 6000, 45000);
 expectWords('fr', 'target', ['ETE', 'FORET', 'COEUR', 'MAISON', 'CHAT', 'CLUB']);
 // Real words with a crude meaning, or English: accepted, never in the grid.
 expectWords('fr', 'bonus', ['BAISER', 'PEDALE', 'WEB', 'IPSO']);
+// English homographs whose French frequency is an artefact of English text
+// in the source corpus: accepted, never in the grid. Clipped words stay in.
+expectWords('fr', 'bonus', ['ARE', 'HAVE', 'SAME', 'MORE']);
+expectWords('fr', 'target', ['VELO', 'PHOTO', 'BAR', 'CAR']);
 // Blocked lemma covers its conjugations; prefixes/symbols aren't words.
 expectWords('fr', 'rejected', ['ENCULER', 'ENCULEZ', 'MERDE', 'WWW', 'PPM']);
 // "fous" comes from both "foutre" (blocked) and "fou" (fine): it survives the

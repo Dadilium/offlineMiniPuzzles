@@ -149,6 +149,24 @@ Each range goes from its low end at the bottom of the tier's rating band to its 
 - **Checks:** `state/__scripts__/progressRules.check.ts`. Word Wheel was added to `src/daily/__scripts__/dailyDeterminism.check.ts` (EN+FR, all deterministic).
 - **Verified:** typecheck, i18n:check, every check script, and an `expo export --platform ios` bundle. Not yet run on a device.
 
+**Device feedback round 1 (2026-10-16, iPhone 16):**
+- **Tutorial:** the diagram box went from 200 to 240pt and the scene shrank, so the wheel no longer runs into the text.
+- **Layout:**
+  - The action buttons moved to a bottom row (Shuffle, Hint, Bonus, Skip), so nothing sits beside the wheel.
+  - Wheel: `wheelDiameterFor` = 58% of the width, ≤36% of the height, 180–260pt (~202pt on an iPhone 16, down from 257). Max cell size 52 → 44.
+  - Shared `GameActionButton`: `minWidth` plus a single-line caption, so "Mélanger" no longer wraps.
+- **Bonus counter:**
+  - Cause: either the counter wrapped to 0 just after earning a hint, or the words were re-found on a replay and already counted.
+  - Each board now records `repeatBonus` (re-found words that didn't count). The sheet greys them out with a note and shows the lifetime total.
+- **French word quality:**
+  - Grammalecte's index is inflated by English text in its Google Books corpus (ARE: 7.1M Google hits, 319 in literature).
+  - Added `corpusPerMillion` = max(French Wikipedia, avg(Wikisource, literature)), with a grid floor of 1.5/M.
+  - The overlap with SCOWL's most common English level was reviewed by hand, and the English-only ones went into `blocklists/fr.txt` (about, are, have, same…).
+  - `abr` (clipped forms: vélo, photo, moto) no longer counts as marginal.
+  - FR grid words: 8.1k → 7.3k.
+- **No inflection pairs in a grid:** `generation/related.ts` covers EN S/ES/D/ED + Y→IES and FR S/X/E/ES. It's enforced in the layout and the validator, and the other form stays a bonus word. The sweep still shows 0 failures.
+- **Already saved levels:** levels generated before this change stay as they were. New levels get the new rules.
+
 ## Tooling
 - `tools/wordlists/` is a CLI that builds `wordbanks/{en,fr}.{targets,valid}.ts` from the source lists. It filters by length/charset, strips accents, applies a profanity blocklist, and dedupes.
 - Sources:

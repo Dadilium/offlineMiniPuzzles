@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, type ReactNode } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { View, type LayoutChangeEvent } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { playSound } from '../../../sound/soundEngine';
@@ -28,14 +28,11 @@ interface Props {
   disabled?: boolean;
   celebrate: boolean;
   onCelebrationDone?: () => void;
-  /** Buttons for the wheel row's corners (shuffle/hint left, bonus right...). */
-  leftActions?: ReactNode;
-  rightActions?: ReactNode;
 }
 
 /**
- * The play area: crossword on top, word pill, then the wheel with its side
- * actions. Owns the submit choreography -- classify the word, and for a new
+ * The play area: crossword on top, word pill, then the wheel (the screen
+ * puts the action buttons in its own bottom row, clear of the wheel). Owns the submit choreography -- classify the word, and for a new
  * grid word measure the pill letters + target cells, launch the flight and
  * start the grid's landing in the same tick, so cells fill exactly as their
  * letters arrive.
@@ -49,8 +46,6 @@ export default function WordWheelBoard({
   disabled = false,
   celebrate,
   onCelebrationDone,
-  leftActions,
-  rightActions,
 }: Props) {
   const styles = useStyles();
   const [box, setBox] = useState({ width: 0, height: 0 });
@@ -157,7 +152,6 @@ export default function WordWheelBoard({
 
       {diameter > 0 && (
         <View style={[styles.wheelRow, { height: diameter }]}>
-          <View style={[styles.actions, styles.actionsLeft]}>{leftActions}</View>
           <LetterWheel
             letters={level.letters}
             wheel={state.wheel}
@@ -167,7 +161,6 @@ export default function WordWheelBoard({
             onSelectionChange={setLiveWord}
             onSubmit={handleSubmit}
           />
-          <View style={[styles.actions, styles.actionsRight]}>{rightActions}</View>
         </View>
       )}
 
@@ -192,18 +185,5 @@ const useStyles = createThemedStyles(() => ({
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'center',
-  },
-  actions: {
-    position: 'absolute',
-    bottom: 0,
-    top: 0,
-    justifyContent: 'space-between',
-    paddingVertical: 8,
-  },
-  actionsLeft: {
-    left: 16,
-  },
-  actionsRight: {
-    right: 16,
   },
 }));

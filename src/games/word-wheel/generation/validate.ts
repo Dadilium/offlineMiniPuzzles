@@ -1,6 +1,7 @@
 import type { WordWheelLevel } from '../types';
 import { slotCells } from './layout';
 import { canSpell } from './letters';
+import { areInflections } from './related';
 
 /**
  * Every rule a playable level must satisfy, as a list of human-readable
@@ -14,6 +15,10 @@ export function levelIssues(level: WordWheelLevel): string[] {
   const words = level.slots.map((slot) => slot.word);
 
   if (new Set(words).size !== words.length) issues.push('duplicate grid word');
+  words.forEach((word, i) => {
+    const twin = words.slice(i + 1).find((other) => areInflections(word, other, level.language));
+    if (twin) issues.push(`${word} and ${twin} are forms of the same word`);
+  });
   if (!words.some((word) => word.length === wheel.length && canSpell(word, wheel))) {
     issues.push('no grid word uses every wheel letter');
   }

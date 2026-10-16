@@ -16,6 +16,9 @@ export interface WordWheelPlayerState {
   found: number[];
   /** Bonus words found on this level, in the order found. */
   bonus: string[];
+  /** The subset of `bonus` found again on a replayed board: they already
+   * counted toward hints on an earlier play, so they don't count again. */
+  repeatBonus: string[];
   /** Cells shown by hints ("r,c"), sorted. */
   revealed: string[];
   /** Current wheel order -- shuffles persist across app restarts. */
@@ -48,7 +51,7 @@ const sortedNumbers = (values: Iterable<number>) => [...new Set(values)].sort((a
 const sortedKeys = (values: Iterable<string>) => [...new Set(values)].sort();
 
 export function initialPlayerState(level: WordWheelLevel): WordWheelPlayerState {
-  return { found: [], bonus: [], revealed: [], wheel: [...level.letters] };
+  return { found: [], bonus: [], repeatBonus: [], revealed: [], wheel: [...level.letters] };
 }
 
 /** Every grid cell's letter, keyed "r,c". */
@@ -180,8 +183,10 @@ export function sanitizePlayerState(raw: unknown, level: WordWheelLevel): WordWh
   const gridWords = new Set(level.slots.map((slot) => slot.word));
   const wheelLetters = level.letters.join('');
   const bonus = [...new Set(strings(value.bonus))].filter((word) => !gridWords.has(word) && canSpell(word, wheelLetters));
+  const bonusSet = new Set(bonus);
+  const repeatBonus = [...new Set(strings(value.repeatBonus))].filter((word) => bonusSet.has(word));
   const wheel = strings(value.wheel);
   const isPermutation = wheel.length === level.letters.length && [...wheel].sort().join('') === [...level.letters].sort().join('');
 
-  return { found, bonus, revealed, wheel: isPermutation ? wheel : fresh.wheel };
+  return { found, bonus, repeatBonus, revealed, wheel: isPermutation ? wheel : fresh.wheel };
 }

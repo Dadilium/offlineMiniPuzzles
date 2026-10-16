@@ -34,6 +34,9 @@
     "bonusEmpty": "Real words that aren't in the grid land here.",
     "bonusProgress": "{{progress}} / {{goal}} toward your next free hint",
     "bonusClose": "Close",
-    "hintEarned": "10 bonus words — free hint earned!"
+    "hintEarned": "10 bonus words — free hint earned!",
+    "bonusRepeatNote": "Greyed words already counted on an earlier play of this level.",
+    "bonusTotal_one": "{{count}} bonus word found in all",
+    "bonusTotal_other": "{{count}} bonus words found in all"
   }
 }

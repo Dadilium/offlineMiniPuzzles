@@ -164,15 +164,28 @@ function finish(working: Working): Layout {
   };
 }
 
+/** Whether `word` may join a grid that already holds `placed` (e.g. no
+ * plural of a word that's already there). Layout-agnostic: purely about the words. */
+export type WordFilter = (word: string, placed: readonly string[]) => boolean;
+
+const anyWord: WordFilter = () => true;
+
 /**
  * Lays out `words[0]` (the anchor -- the full-wheel root word) plus the
- * next `wordCount - 1` words of `words` that fit, in preference order.
+ * next `wordCount - 1` words of `words` that fit and pass `accepts`, in
+ * preference order.
  * A word that doesn't fit yet is retried after later words are placed (they
  * may open a crossing for it), so a word is only skipped when nothing can
  * make room. Returns null when fewer than `wordCount` words fit -- the
  * caller tries another layout or root, never accepts a smaller grid.
  */
-export function layoutWords(rng: RNG, words: readonly string[], wordCount: number, limits: LayoutLimits): Layout | null {
+export function layoutWords(
+  rng: RNG,
+  words: readonly string[],
+  wordCount: number,
+  limits: LayoutLimits,
+  accepts: WordFilter = anyWord
+): Layout | null {
   const [anchor, ...rest] = words;
   if (!anchor) return null;
   const orientation: Orientation = anchor.length <= limits.maxCols ? 'across' : 'down';
@@ -188,6 +201,8 @@ export function layoutWords(rng: RNG, words: readonly string[], wordCount: numbe
     const stillPending: string[] = [];
     for (const word of pending) {
       if (working.slots.length >= wordCount) break;
+      // Rejected for good, not retried: the words already placed never leave.
+      if (!accepts(word, working.slots.map((slot) => slot.word))) continue;
       const candidates = candidatesFor(working, word, limits);
       if (candidates.length === 0) {
         stillPending.push(word);

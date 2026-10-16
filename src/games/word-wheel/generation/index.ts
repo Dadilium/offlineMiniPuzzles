@@ -9,6 +9,7 @@ export { createLevelForIndex, createLevelForIndexRobust } from './levelSource';
 export { mulberry32, seedFromLevelIndex } from './rng';
 export type { RNG } from './rng';
 export { SAFE_BOARDS } from './safeBoards';
+export { areInflections } from './related';
 export { levelIssues } from './validate';
 export { wordBankFor } from './wordbanks';
 export type { WordWheelLanguage } from './wordbanks';

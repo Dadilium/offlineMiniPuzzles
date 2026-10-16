@@ -11,6 +11,7 @@ import type { WordWheelLevel } from '../../types';
 import { difficultyParams } from '../difficulty';
 import { createLevelForIndex, createLevelForIndexRobust } from '../levelSource';
 import { canSpell, subWords } from '../letters';
+import { areInflections } from '../related';
 import { SAFE_BOARDS } from '../safeBoards';
 import { levelIssues } from '../validate';
 import { wordBankFor, type WordWheelLanguage } from '../wordbanks';
@@ -26,6 +27,15 @@ assert(canSpell('ALL', 'BALL') && !canSpell('ALL', 'BAL'), 'canSpell respects do
 const brainy = subWords('en', 'BRAINY', 3);
 assert(brainy.includes('BRAIN') && brainy.includes('RAINY') && brainy.includes('BARN'), 'subWords finds BRAIN, RAINY, BARN in BRAINY');
 assert(brainy.every((word) => canSpell(word, 'BRAINY') && word.length >= 3), 'subWords only returns spellable words');
+
+// --- inflection pairs --------------------------------------------------------
+assert(areInflections('CAR', 'CARS', 'en') && areInflections('CARS', 'CAR', 'en'), 'plural pair, either order');
+assert(areInflections('BOX', 'BOXES', 'en') && areInflections('BAKE', 'BAKED', 'en') && areInflections('RAIN', 'RAINED', 'en'), 'EN -es / -d / -ed');
+assert(areInflections('CITY', 'CITIES', 'en'), 'EN y -> ies plural');
+assert(areInflections('PETIT', 'PETITE', 'fr') && areInflections('PETIT', 'PETITES', 'fr') && areInflections('JEU', 'JEUX', 'fr'), 'FR -e / -es / -x');
+assert(!areInflections('CAR', 'CART', 'en') && !areInflections('BAR', 'BARN', 'en'), 'unrelated extensions are fine');
+assert(!areInflections('CAR', 'CAR', 'en'), 'a word is not its own inflection');
+assert(!areInflections('RAIN', 'BRAIN', 'en') && !areInflections('AIN', 'RAIN', 'en'), 'only suffixes count, never prefixes');
 
 // --- validator ---------------------------------------------------------------
 const good: WordWheelLevel = {

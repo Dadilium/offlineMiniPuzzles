@@ -86,7 +86,8 @@ const useStyles = createThemedStyles((colors) => ({
   topbar: { alignItems: 'flex-end', paddingHorizontal: 18, paddingTop: 10 },
   skip: { fontFamily: fonts.mono, fontSize: 11.5, color: colors.textFaint, letterSpacing: 1 },
   body: { flex: 1, alignItems: 'center', paddingHorizontal: 24, paddingTop: 6 },
-  diagram: { width: '100%', maxWidth: 270, height: 200, marginVertical: 12 },
+  // Taller than the other games' diagrams: each scene stacks grid, pill and wheel.
+  diagram: { width: '100%', maxWidth: 270, height: 240, marginVertical: 12 },
   stepLabel: {
     fontFamily: fonts.mono,
     fontSize: 10.5,

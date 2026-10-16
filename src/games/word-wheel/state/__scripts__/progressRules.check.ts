@@ -38,9 +38,9 @@ const level: WordWheelLevel = {
 
 // --- bonus credit ------------------------------------------------------------
 const first = creditBonusWord(DEFAULT_CUSTOM, '3', 'BARN');
-assert(first.custom.lifetimeBonus === 1 && first.hintsEarned === 0, 'a new bonus word counts once');
+assert(first.custom.lifetimeBonus === 1 && first.counted && first.hintsEarned === 0, 'a new bonus word counts once');
 const again = creditBonusWord(first.custom, '3', 'BARN');
-assert(again.custom === first.custom && again.hintsEarned === 0, 'the same word on the same board never counts twice');
+assert(again.custom === first.custom && !again.counted && again.hintsEarned === 0, 'the same word on the same board never counts twice (reported uncounted)');
 assert(creditBonusWord(first.custom, '4', 'BARN').custom.lifetimeBonus === 2, 'the same word on another board counts');
 assert(creditBonusWord(first.custom, 'daily:345', 'BARN').custom.lifetimeBonus === 2, 'dailies have their own board key');
 

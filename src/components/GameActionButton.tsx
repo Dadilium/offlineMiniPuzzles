@@ -93,7 +93,9 @@ function GameActionButton({
             )}
           </Animated.View>
         </View>
-        <Text style={styles.caption}>{caption}</Text>
+        <Text style={styles.caption} numberOfLines={1}>
+          {caption}
+        </Text>
       </View>
     </TouchableWithoutFeedback>
   );
@@ -178,7 +180,9 @@ GameActionButtonExport.AddNumbers = AddNumbers;
 export default GameActionButtonExport;
 
 const useStyles = createThemedStyles((colors) => ({
-  wrap: { alignItems: 'center', width: SIZE + 12 },
+  // minWidth, not width: a longer translated caption ("Mélanger") widens
+  // the slot instead of wrapping onto a second line.
+  wrap: { alignItems: 'center', minWidth: SIZE + 12 },
   hidden: { opacity: 0 },
   stage: { width: SIZE, height: SIZE + PRESS_DEPTH },
   base: {

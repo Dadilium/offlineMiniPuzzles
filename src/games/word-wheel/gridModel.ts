@@ -18,7 +18,7 @@ export interface GridCell {
 
 /** Cells shrink to fit the box, but never grow past this -- a 3-word easy
  * grid shouldn't turn into giant tiles. */
-export const MAX_CELL_SIZE = 52;
+export const MAX_CELL_SIZE = 44;
 /** Space between neighbouring tiles, as a share of the cell. */
 export const CELL_GAP_RATIO = 0.08;
 
@@ -88,13 +88,14 @@ export function waveDelay(r: number, c: number): number {
   return (r + c) * WAVE_STAGGER_MS;
 }
 
-/** Wheel size bounds: big enough to drag comfortably, small enough to leave
- * the grid most of a short phone's height. */
-export const MIN_WHEEL_DIAMETER = 200;
-export const MAX_WHEEL_DIAMETER = 300;
+/** Wheel size bounds: big enough to drag 7 letters comfortably, small
+ * enough to leave the grid most of a short phone's height. */
+export const MIN_WHEEL_DIAMETER = 180;
+export const MAX_WHEEL_DIAMETER = 260;
 
-/** Wheel diameter for the board's box: two thirds of the width (the row's
- * corners hold the side actions), at most ~38% of the height. */
+/** Wheel diameter for the board's box: ~58% of the width, at most ~36% of
+ * the height. The action buttons sit in their own row below, so nothing
+ * needs to fit beside the wheel. */
 export function wheelDiameterFor(width: number, height: number): number {
-  return Math.round(Math.max(MIN_WHEEL_DIAMETER, Math.min(MAX_WHEEL_DIAMETER, width * 0.66, height * 0.38)));
+  return Math.round(Math.max(MIN_WHEEL_DIAMETER, Math.min(MAX_WHEEL_DIAMETER, width * 0.58, height * 0.36)));
 }

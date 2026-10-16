@@ -34,6 +34,9 @@
     "bonusEmpty": "Les vrais mots absents de la grille s'affichent ici.",
     "bonusProgress": "{{progress}} / {{goal}} vers votre prochain indice gratuit",
     "bonusClose": "Fermer",
-    "hintEarned": "10 mots bonus — indice gratuit gagné !"
+    "hintEarned": "10 mots bonus — indice gratuit gagné !",
+    "bonusRepeatNote": "Les mots grisés ont déjà compté lors d'une partie précédente de ce niveau.",
+    "bonusTotal_one": "{{count}} mot bonus trouvé au total",
+    "bonusTotal_other": "{{count}} mots bonus trouvés au total"
   }
 }

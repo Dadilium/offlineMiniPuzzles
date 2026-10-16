@@ -15,6 +15,7 @@ import type { WordWheelLevel } from '../types';
 import { isWordWheelLevel } from './levelGuard';
 import {
   creditBonusWord,
+  type BonusCredit,
   DEFAULT_CUSTOM,
   playerStateFor,
   sanitizeCustom,
@@ -69,8 +70,8 @@ export interface WordWheelProgressValue {
   /** Reveals one letter and counts the hint. Null if nothing is left to reveal. */
   giveHint: (levelIndex: number) => HintResult | null;
   shuffle: (levelIndex: number) => void;
-  /** Credits a bonus word once per board; returns the hints it earned (0 or 1). */
-  creditBonusWord: (boardKey: string, word: string) => number;
+  /** Credits a bonus word once per board (see progressRules.creditBonusWord). */
+  creditBonusWord: (boardKey: string, word: string) => Omit<BonusCredit, 'custom'>;
   lifetimeBonus: number;
   levelsCompleted: Set<number>;
   levelsSkipped: Set<number>;
@@ -147,11 +148,11 @@ function useBoundProgress(s: ProgressStore<WordWheelLevel, WordWheelCustom>): Wo
   );
 
   const credit = useCallback(
-    (boardKey: string, word: string): number => {
+    (boardKey: string, word: string): Omit<BonusCredit, 'custom'> => {
       const current = getCurrent();
-      const result = creditBonusWord(current.custom, boardKey, word);
-      if (result.custom !== current.custom) commit({ ...current, custom: result.custom });
-      return result.hintsEarned;
+      const { custom: next, counted, hintsEarned } = creditBonusWord(current.custom, boardKey, word);
+      if (next !== current.custom) commit({ ...current, custom: next });
+      return { counted, hintsEarned };
     },
     [getCurrent, commit]
   );

@@ -129,6 +129,8 @@ assert(repaired.found.join() === '0,2', 'found: dedupes, drops out-of-range');
 assert(repaired.bonus.join() === 'BARN', 'bonus: drops grid words, unspellable words, duplicates');
 assert(repaired.revealed.join() === '0,1', 'revealed: drops cells outside the grid');
 assert(repaired.wheel.join('') === level.letters.join(''), 'wheel: a non-permutation resets to the level letters');
+const repeats = sanitizePlayerState({ bonus: ['BARN'], repeatBonus: ['BARN', 'BRAN', 'BARN'] }, level);
+assert(repeats.repeatBonus.join() === 'BARN', 'repeatBonus: keeps only words that are in bonus, deduped');
 const kept = sanitizePlayerState({ ...solved, wheel: ['A', 'B', 'I', 'N', 'R'] }, level);
 assert(kept.wheel.join('') === 'ABINR' && kept.found.length === 3, 'a valid state survives sanitizing unchanged');
 

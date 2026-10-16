@@ -3,6 +3,7 @@ import { LAYOUT_ATTEMPTS, type GenerationParams } from './difficulty';
 import { fingerprintWordWheel } from './fingerprint';
 import { layoutDensity, layoutWords, transposeLayout, type Layout } from './layout';
 import { rootPool, subWords } from './letters';
+import { isDistinctFrom } from './related';
 import { pick, shuffled, type RNG } from './rng';
 import type { WordWheelLanguage } from './wordbanks';
 
@@ -46,11 +47,18 @@ function layoutQuality(layout: Layout): number {
   return layout.crossings / layout.slots.length + layoutDensity(layout);
 }
 
-function bestLayout(rng: RNG, root: string, others: readonly string[], params: GenerationParams): Layout | null {
+function bestLayout(
+  rng: RNG,
+  root: string,
+  others: readonly string[],
+  params: GenerationParams,
+  language: WordWheelLanguage
+): Layout | null {
   const limits = { maxRows: params.maxRows, maxCols: params.maxCols };
+  const distinct = (word: string, placed: readonly string[]) => isDistinctFrom(word, placed, language);
   let best: Layout | null = null;
   for (let attempt = 0; attempt < LAYOUT_ATTEMPTS; attempt++) {
-    const layout = layoutWords(rng, [root, ...preferenceOrder(rng, others)], params.wordCount, limits);
+    const layout = layoutWords(rng, [root, ...preferenceOrder(rng, others)], params.wordCount, limits, distinct);
     if (layout && (!best || layoutQuality(layout) > layoutQuality(best))) best = layout;
   }
   if (!best) return null;
@@ -99,10 +107,13 @@ export function generateWordWheelLevel(
     const fingerprint = fingerprintWordWheel(language, [...root]);
     if (recent.has(fingerprint)) continue;
 
-    const others = subWords(language, root, params.minWordLength).filter((word) => word !== root);
+    // The root's own inflections ("CARS" for root "CAR") can never join it.
+    const others = subWords(language, root, params.minWordLength).filter(
+      (word) => word !== root && isDistinctFrom(word, [root], language)
+    );
     if (others.length < params.wordCount - 1) continue;
 
-    const layout = bestLayout(rng, root, others, params);
+    const layout = bestLayout(rng, root, others, params, language);
     if (!layout) continue;
 
     return {

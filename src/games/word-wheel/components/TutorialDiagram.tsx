@@ -17,8 +17,10 @@ export interface TutorialSceneSpec {
   pill?: { word: string; tone: 'building' | 'bonus' };
 }
 
-const WHEEL_SIZE = 128;
-const CELL_SIZE = 24;
+// Sized so the tallest scene (3-row grid + pill + wheel, ~218pt) fits the
+// tutorial's 240pt diagram box.
+const WHEEL_SIZE = 116;
+const CELL_SIZE = 20;
 
 function MiniWheel({ letters, path, accent }: { letters: string[]; path: number[]; accent: string }) {
   const styles = useStyles();
@@ -117,7 +119,7 @@ export function TutorialScene({ spec }: { spec: TutorialSceneSpec }) {
 }
 
 const useStyles = createThemedStyles((colors) => ({
-  scene: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6 },
+  scene: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 6, overflow: 'hidden' },
   wheel: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   tile: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
   tileLetter: { fontFamily: fonts.display, fontWeight: '800', color: colors.text },
@@ -130,7 +132,7 @@ const useStyles = createThemedStyles((colors) => ({
     borderWidth: 1,
     borderColor: colors.border,
   },
-  cellLetter: { fontFamily: fonts.display, fontWeight: '800', fontSize: 13 },
+  cellLetter: { fontFamily: fonts.display, fontWeight: '800', fontSize: 11 },
   pillSlot: { height: 30, justifyContent: 'center' },
   pill: { borderRadius: 15, paddingHorizontal: 14, height: 30, justifyContent: 'center' },
   pillText: { fontFamily: fonts.display, fontWeight: '800', fontSize: 15, letterSpacing: 1.5 },

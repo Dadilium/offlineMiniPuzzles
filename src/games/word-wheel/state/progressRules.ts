@@ -30,17 +30,20 @@ export function withoutPlayerState(custom: WordWheelCustom, levelIndex: number):
   return { ...custom, playerByLevel: rest };
 }
 
+export interface BonusCredit {
+  custom: WordWheelCustom;
+  /** False when this board already credited the word on an earlier play. */
+  counted: boolean;
+  hintsEarned: number;
+}
+
 /**
  * Credits one bonus word toward hints, once per (board, word). Returns the
- * same `custom` (and 0 hints) for a word this board already credited.
+ * same `custom`, uncounted, for a word this board already credited.
  */
-export function creditBonusWord(
-  custom: WordWheelCustom,
-  boardKey: string,
-  word: string
-): { custom: WordWheelCustom; hintsEarned: number } {
+export function creditBonusWord(custom: WordWheelCustom, boardKey: string, word: string): BonusCredit {
   const credited = custom.creditedBonus[boardKey] ?? [];
-  if (credited.includes(word)) return { custom, hintsEarned: 0 };
+  if (credited.includes(word)) return { custom, counted: false, hintsEarned: 0 };
   const lifetimeBonus = custom.lifetimeBonus + 1;
   return {
     custom: {
@@ -48,6 +51,7 @@ export function creditBonusWord(
       lifetimeBonus,
       creditedBonus: { ...custom.creditedBonus, [boardKey]: [...credited, word] },
     },
+    counted: true,
     hintsEarned: hintsEarnedForBonus(custom.lifetimeBonus, lifetimeBonus),
   };
 }

@@ -33,15 +33,17 @@ const level: WordWheelLevel = {
 const valid = new Set(['BRAIN', 'RAN', 'NAB']);
 
 // --- sizing ---------------------------------------------------------------
-assert(gridCellSize(3, 5, 300, 300) === 52, 'small grids cap at MAX_CELL_SIZE');
+assert(gridCellSize(3, 5, 300, 300) === MAX_CELL_SIZE, 'small grids cap at MAX_CELL_SIZE');
 assert(gridCellSize(11, 10, 340, 300) === 27, 'large grids shrink to the tighter axis');
 assert(gridCellSize(3, 5, 0, 300) === 0, 'no space yet (before layout) -> 0');
 assert(MAX_CELL_SIZE >= 44, 'max cell stays a comfortable tap/read size');
 
 // iPhone SE (375 wide) vs a large phone vs a tablet-ish box.
-assert(wheelDiameterFor(375, 560) === 213, 'small phone: wheel limited by height, grid keeps most of the space');
-assert(wheelDiameterFor(430, 800) === 284, 'large phone: two thirds of the width');
-assert(wheelDiameterFor(800, 1000) === 300 && wheelDiameterFor(300, 300) === 200, 'clamped to 200-300');
+// Board boxes: iPhone SE, iPhone 16, a Pro Max, then the clamps.
+assert(wheelDiameterFor(375, 470) === 180, 'iPhone SE: held at the drag-comfort minimum');
+assert(wheelDiameterFor(393, 560) === 202, 'iPhone 16: ~20% smaller than v1 (257)');
+assert(wheelDiameterFor(440, 680) === 245, 'large phone: ~58% of the width');
+assert(wheelDiameterFor(800, 1000) === 260 && wheelDiameterFor(300, 300) === 180, 'clamped to 180-260');
 
 // --- cells -----------------------------------------------------------------
 const fresh = initialPlayerState(level);
