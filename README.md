@@ -12,6 +12,7 @@ A single-codebase Expo (React Native + TypeScript) app collecting small, self-co
 - **Color Sort** — Pour & sort puzzle. Pour colors between tubes, matching color onto matching color (or into an empty tube), until every color lands in one tube of its own.
 - **Tents & Trees** — Placement puzzle. Pitch exactly one tent per tree, orthogonally adjacent and never touching another tent, so each row/column hits its target tent count.
 - **Shikaku** — Rectangle-division puzzle. Divide the grid into rectangles, each containing exactly one numbered clue equal to its area.
+- **Tarot** — French Tarot card game. Bid, take the chien and play out a 4-player deal against three computer opponents whose strength follows the difficulty tier.
 
 Every game ships in English and French (`src/i18n`, per-game `locales/en.json` + `locales/fr.json`); language is detected from the device locale and can be overridden from Settings.
 

@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "name": "Tarot",
+    "tag": "The French trick-taking card game"
+  },
+  "hub": {
+    "tagline": "Play French Tarot against three computer players. Bid, take the chien, and win enough points with your tricks to make your contract."
+  },
+  "tutorial": {
+    "all": [
+      {
+        "title": "78 cards: suits, trumps and the Excuse",
+        "desc": "Four suits of 14 cards (King, Queen, Cavalier, Jack, then 10 to 1), 21 trumps that beat every suit, and the Excuse. The Petit (trump 1), the 21 and the Excuse are the three oudlers."
+      },
+      {
+        "title": "Bid to become the taker",
+        "desc": "Each player bids once: Petite, Garde, Garde sans or Garde contre, each stronger than the last, or passes. The highest bidder plays alone against the other three."
+      },
+      {
+        "title": "The chien",
+        "desc": "On a Petite or Garde, the taker adds the 6-card chien to their hand, then puts 6 cards aside. Kings and oudlers can't go, and trumps only if nothing else is left. On a Garde sans or contre, nobody sees the chien."
+      },
+      {
+        "title": "Follow suit, or trump",
+        "desc": "Play a card of the suit that was led. If you have none, you must trump, and beat the highest trump already played if you can. With no trump either, play anything. The Excuse can be played at any time but never wins."
+      },
+      {
+        "title": "Count your points",
+        "desc": "Kings and oudlers are worth 4.5, Queens 3.5, Cavaliers 2.5, Jacks 1.5, every other card 0.5. With 0, 1, 2 or 3 oudlers, the taker needs 56, 51, 41 or 36 points to win."
+      }
+    ]
+  },
+  "seats": {
+    "you": "You",
+    "east": "Léo",
+    "north": "Sam",
+    "west": "Alix"
+  },
+  "bids": {
+    "pass": "Pass",
+    "petite": "Petite",
+    "garde": "Garde",
+    "garde_sans": "Garde sans",
+    "garde_contre": "Garde contre"
+  },
+  "ranks": {
+    "11": "J",
+    "12": "C",
+    "13": "Q",
+    "14": "K"
+  },
+  "game": {
+    "levelTitle": "Deal {{number}}",
+    "yourBid": "Your bid",
+    "yourTurn": "Your turn",
+    "thinking": "{{name}} is thinking…",
+    "contract": "{{contract}} · {{name}}",
+    "allPassed": "Everyone passed — new deal",
+    "chienTitle": "The chien",
+    "chienTakenBy": "{{name}} takes the chien",
+    "chienTakenByYou": "You take the chien",
+    "continue": "Continue",
+    "discardTitle": "Put 6 cards aside ({{count}}/6)",
+    "discardHint": "Kings and oudlers can't be put aside.",
+    "discardConfirm": "Put aside",
+    "excuse": "Excuse",
+    "cardsLeft": "{{count}} cards",
+    "takerBadge": "Taker",
+    "winTitle": "Your side wins!",
+    "loseTitle": "Your side loses",
+    "resultMade": "{{name}} made {{contract}}: {{points}} points with {{oudlers}} oudlers, {{needed}} needed.",
+    "resultFailed": "{{name}} failed {{contract}}: {{points}} points with {{oudlers}} oudlers, {{needed}} needed.",
+    "resultMadeYou": "You made {{contract}}: {{points}} points with {{oudlers}} oudlers, {{needed}} needed.",
+    "resultFailedYou": "You failed {{contract}}: {{points}} points with {{oudlers}} oudlers, {{needed}} needed.",
+    "yourScore": "Your score this deal: {{score}}",
+    "nextDeal": "Next deal"
+  }
+}

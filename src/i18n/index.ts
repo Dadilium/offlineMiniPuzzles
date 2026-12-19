@@ -24,6 +24,8 @@ import findWordsEn from '../games/find-words/locales/en.json';
 import findWordsFr from '../games/find-words/locales/fr.json';
 import arrowsEn from '../games/arrows/locales/en.json';
 import arrowsFr from '../games/arrows/locales/fr.json';
+import tarotEn from '../games/tarot/locales/en.json';
+import tarotFr from '../games/tarot/locales/fr.json';
 import relayEn from '../games/relay/locales/en.json';
 import relayFr from '../games/relay/locales/fr.json';
 
@@ -48,6 +50,7 @@ export const resources = {
     shikaku: shikakuEn,
     'find-words': findWordsEn,
     arrows: arrowsEn,
+    tarot: tarotEn,
     relay: relayEn,
   },
   fr: {
@@ -61,6 +64,7 @@ export const resources = {
     shikaku: shikakuFr,
     'find-words': findWordsFr,
     arrows: arrowsFr,
+    tarot: tarotFr,
     relay: relayFr,
   },
 } as const;
