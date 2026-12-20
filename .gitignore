@@ -28,3 +28,7 @@ workflows/
 
 .env
 .env.local
+
+# Screen recordings / large media
+*.mov
+*.mp4
