@@ -24,8 +24,6 @@ import arrowsEn from '../games/arrows/locales/en.json';
 import arrowsFr from '../games/arrows/locales/fr.json';
 import tarotEn from '../games/tarot/locales/en.json';
 import tarotFr from '../games/tarot/locales/fr.json';
-import relayEn from '../games/relay/locales/en.json';
-import relayFr from '../games/relay/locales/fr.json';
 import wordWheelEn from '../games/word-wheel/locales/en.json';
 import wordWheelFr from '../games/word-wheel/locales/fr.json';
 
