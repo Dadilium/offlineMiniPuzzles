@@ -48,7 +48,6 @@ export const resources = {
     'find-words': findWordsEn,
     arrows: arrowsEn,
     tarot: tarotEn,
-    relay: relayEn,
     'word-wheel': wordWheelEn,
   },
   fr: {
@@ -62,7 +61,6 @@ export const resources = {
     'find-words': findWordsFr,
     arrows: arrowsFr,
     tarot: tarotFr,
-    relay: relayFr,
     'word-wheel': wordWheelFr,
   },
 } as const;
