@@ -15,7 +15,8 @@ export type GameId =
   | 'tents-and-trees'
   | 'shikaku'
   | 'find-words'
-  | 'arrows';
+  | 'arrows'
+  | 'tarot';
 
 type AdFormat = 'banner' | 'interstitial' | 'rewarded';
 
@@ -58,10 +59,13 @@ const DEFAULT_INTERSTITIAL_INTERVAL = 3;
 const INTERSTITIAL_FIRST_OVERRIDES: Partial<Record<GameId, number>> = {
   'matching-numbers': 2,
   'find-words': 3,
+  // A deal takes several minutes: no ad after the first two, then one after every deal.
+  tarot: 2,
 };
 const INTERSTITIAL_INTERVAL_OVERRIDES: Partial<Record<GameId, number>> = {
   'matching-numbers': 2,
   'find-words': 2,
+  tarot: 1,
 };
 
 export function interstitialScheduleFor(gameId: GameId): InterstitialSchedule {

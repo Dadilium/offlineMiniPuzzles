@@ -1,0 +1,78 @@
+{
+  "meta": {
+    "name": "Tarot",
+    "tag": "Le jeu de cartes à levées"
+  },
+  "hub": {
+    "tagline": "Jouez au tarot contre trois joueurs ordinateur. Enchérissez, prenez le chien et remportez assez de points dans vos plis pour faire votre contrat."
+  },
+  "tutorial": {
+    "all": [
+      {
+        "title": "78 cartes : couleurs, atouts et l'Excuse",
+        "desc": "Quatre couleurs de 14 cartes (Roi, Dame, Cavalier, Valet, puis du 10 au 1), 21 atouts qui battent toutes les couleurs, et l'Excuse. Le Petit (atout 1), le 21 et l'Excuse sont les trois bouts."
+      },
+      {
+        "title": "Enchérissez pour prendre",
+        "desc": "Chaque joueur parle une fois : Petite, Garde, Garde sans ou Garde contre, chacune plus forte que la précédente, ou passe. Le plus fort enchérisseur joue seul contre les trois autres."
+      },
+      {
+        "title": "Le chien",
+        "desc": "Sur une Petite ou une Garde, le preneur ajoute les 6 cartes du chien à son jeu, puis en écarte 6. Ni Rois ni bouts à l'écart, et des atouts seulement s'il ne reste rien d'autre. Sur une Garde sans ou contre, personne ne voit le chien."
+      },
+      {
+        "title": "Fournir, ou couper",
+        "desc": "Jouez une carte de la couleur demandée. Si vous n'en avez pas, vous devez couper, et monter sur le plus fort atout déjà joué si vous le pouvez. Sans atout non plus, jouez ce que vous voulez. L'Excuse se joue à tout moment mais ne gagne jamais."
+      },
+      {
+        "title": "Comptez vos points",
+        "desc": "Rois et bouts valent 4,5, Dames 3,5, Cavaliers 2,5, Valets 1,5, toutes les autres cartes 0,5. Avec 0, 1, 2 ou 3 bouts, le preneur doit faire 56, 51, 41 ou 36 points."
+      }
+    ]
+  },
+  "seats": {
+    "you": "Vous",
+    "east": "Léo",
+    "north": "Sam",
+    "west": "Alix"
+  },
+  "bids": {
+    "pass": "Passe",
+    "petite": "Petite",
+    "garde": "Garde",
+    "garde_sans": "Garde sans",
+    "garde_contre": "Garde contre"
+  },
+  "ranks": {
+    "11": "V",
+    "12": "C",
+    "13": "D",
+    "14": "R"
+  },
+  "game": {
+    "levelTitle": "Donne {{number}}",
+    "yourBid": "Votre enchère",
+    "yourTurn": "À vous de jouer",
+    "thinking": "{{name}} réfléchit…",
+    "contract": "{{contract}} · {{name}}",
+    "allPassed": "Tout le monde a passé — nouvelle donne",
+    "chienTitle": "Le chien",
+    "chienTakenBy": "{{name}} prend le chien",
+    "chienTakenByYou": "Vous prenez le chien",
+    "continue": "Continuer",
+    "discardTitle": "Écartez 6 cartes ({{count}}/6)",
+    "discardHint": "Les Rois et les bouts ne peuvent pas aller à l'écart.",
+    "discardConfirm": "Écarter",
+    "excuse": "Excuse",
+    "cardsLeft": "{{count}} cartes",
+    "takerBadge": "Preneur",
+    "winTitle": "Votre camp gagne !",
+    "loseTitle": "Votre camp perd",
+    "resultMade": "{{name}} fait sa {{contract}} : {{points}} points avec {{oudlers}} bouts, {{needed}} demandés.",
+    "resultFailed": "{{name}} chute sa {{contract}} : {{points}} points avec {{oudlers}} bouts, {{needed}} demandés.",
+    "resultMadeYou": "Vous faites votre {{contract}} : {{points}} points avec {{oudlers}} bouts, {{needed}} demandés.",
+    "resultFailedYou": "Vous chutez votre {{contract}} : {{points}} points avec {{oudlers}} bouts, {{needed}} demandés.",
+    "yourScore": "Votre score sur cette donne : {{score}}",
+    "nextDeal": "Donne suivante"
+  }
+}
